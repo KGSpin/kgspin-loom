@@ -1,0 +1,5242 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 558,
+  "static": 419,
+  "dynamic": 139,
+  "edges": [
+    {
+      "from": "kgspin_loom.build.builder.check_membership",
+      "to": "kgspin_loom.build.entity_resolution.CanonicalizationReport.as_dict",
+      "site": "src/kgspin_loom/build/builder.py:103",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.entity_resolution.CanonicalizationReport.as_dict",
+        "kgspin_loom.build.entity_resolution.PairwiseMergeAudit.as_dict",
+        "kgspin_loom.engine.cache.GraphCachePresence.as_dict",
+        "kgspin_loom.engine.scoring.obviousness.ScorerBaselineReport.as_dict",
+        "kgspin_loom.snapping.models.resolution.Resolution.as_dict",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.as_dict",
+        "kgspin_loom.stitch.er.audit.CrossTypeGateResult.as_dict",
+        "kgspin_loom.stitch.er.audit.GoldDensityReadout.as_dict",
+        "kgspin_loom.stitch.er.audit.NormalizationArtifact.as_dict",
+        "kgspin_loom.stitch.er.snapper.CrossTypeRejection.as_dict",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnap.as_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.looks_like_key",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
+      "site": "src/kgspin_loom/build/builder.py:33",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.sources_from_surreal",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/build/builder.py:126",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.builder.stamp_node_metadata_from_surreal",
+      "to": "kgspin_loom.build.world_graph.World.set_node_metadata",
+      "site": "src/kgspin_loom/build/builder.py:197",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.world_graph.World.set_node_metadata"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.stamp_node_metadata_from_surreal",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/build/builder.py:191",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.world_from_surreal",
+      "to": "kgspin_loom.build.builder.sources_from_surreal",
+      "site": "src/kgspin_loom/build/builder.py:227",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.world_from_surreal",
+      "to": "kgspin_loom.build.builder.stamp_node_metadata_from_surreal",
+      "site": "src/kgspin_loom/build/builder.py:231",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.builder.world_from_surreal",
+      "to": "kgspin_loom.build.world_graph.assemble_world",
+      "site": "src/kgspin_loom/build/builder.py:227",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.caps.resolve_caps",
+      "to": "kgspin_loom.build.caps.default_caps",
+      "site": "src/kgspin_loom/build/caps.py:30",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution._predicts_merge",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "site": "src/kgspin_loom/build/entity_resolution.py:247",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose"
+      ],
+      "note": "runtime dispatch on 'engine'.propose()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "to": "kgspin_loom.build.entity_resolution.CanonicalizationReport",
+      "site": "src/kgspin_loom/build/entity_resolution.py:200",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "to": "kgspin_loom.build.entity_resolution.MergeRecord",
+      "site": "src/kgspin_loom/build/entity_resolution.py:164",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "to": "kgspin_loom.build.world_graph._edge_id",
+      "site": "src/kgspin_loom/build/entity_resolution.py:180",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "site": "src/kgspin_loom/build/entity_resolution.py:121",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose"
+      ],
+      "note": "runtime dispatch on 'engine'.propose()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.pairwise_merge_precision",
+      "to": "kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
+      "site": "src/kgspin_loom/build/entity_resolution.py:284",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.pairwise_merge_precision",
+      "to": "kgspin_loom.build.entity_resolution._predicts_merge",
+      "site": "src/kgspin_loom/build/entity_resolution.py:266",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.entity_resolution.pairwise_merge_precision",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "site": "src/kgspin_loom/build/entity_resolution.py:283",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer._build_pair_indexes",
+      "to": "kgspin_loom.build.scorer._pair_key",
+      "site": "src/kgspin_loom/build/scorer.py:41",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer._near_miss_surfaces",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "site": "src/kgspin_loom/build/scorer.py:55",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer.investigation_candidates",
+      "to": "kgspin_loom.build.scorer._build_pair_indexes",
+      "site": "src/kgspin_loom/build/scorer.py:109",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer.investigation_candidates",
+      "to": "kgspin_loom.build.scorer._near_miss_surfaces",
+      "site": "src/kgspin_loom/build/scorer.py:110",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer.investigation_candidates",
+      "to": "kgspin_loom.build.scorer.score_edge",
+      "site": "src/kgspin_loom/build/scorer.py:115",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer.score_edge",
+      "to": "kgspin_loom.build.scorer._pair_key",
+      "site": "src/kgspin_loom/build/scorer.py:66",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.scorer.score_edge",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "site": "src/kgspin_loom/build/scorer.py:86",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World._touch_node",
+      "to": "kgspin_loom.build.world_graph.node_id",
+      "site": "src/kgspin_loom/build/world_graph.py:315",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World.add_edge_record",
+      "to": "kgspin_loom.build.world_graph.World._touch_node",
+      "site": "src/kgspin_loom/build/world_graph.py:360",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World.add_edge_record",
+      "to": "kgspin_loom.build.world_graph._edge_id",
+      "site": "src/kgspin_loom/build/world_graph.py:382",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World.add_edge_record",
+      "to": "kgspin_loom.build.world_graph.corroboration_status_for_class",
+      "site": "src/kgspin_loom/build/world_graph.py:400",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World.add_edge_record",
+      "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
+      "site": "src/kgspin_loom/build/world_graph.py:374",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.World.set_node_metadata",
+      "to": "kgspin_loom.build.world_graph.node_id",
+      "site": "src/kgspin_loom/build/world_graph.py:348",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph._bfs_bounded",
+      "to": "kgspin_loom.build.world_graph._edge_sort_key",
+      "site": "src/kgspin_loom/build/world_graph.py:691",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph._pick_type",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/build/world_graph.py:145",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph._resolve_focus_seeds",
+      "to": "kgspin_loom.build.world_graph.node_id",
+      "site": "src/kgspin_loom/build/world_graph.py:779",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph._resolve_focus_seeds",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/build/world_graph.py:775",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.world_graph._stitched_seed_ids",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "site": "src/kgspin_loom/build/world_graph.py:744",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.build.world_graph.World",
+      "site": "src/kgspin_loom/build/world_graph.py:442",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.build.world_graph.World.add_edge_record",
+      "site": "src/kgspin_loom/build/world_graph.py:475",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.world_graph.World.add_edge_record"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.build.world_graph.World.set_stitch_spec",
+      "site": "src/kgspin_loom/build/world_graph.py:452",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.world_graph.World.set_stitch_spec"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.build.world_graph.partition_of",
+      "site": "src/kgspin_loom/build/world_graph.py:478",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "site": "src/kgspin_loom/build/world_graph.py:481",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "site": "src/kgspin_loom/build/world_graph.py:492",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.JoinPolicy",
+      "site": "src/kgspin_loom/build/world_graph.py:494",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.join_statistics",
+      "site": "src/kgspin_loom/build/world_graph.py:527",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.near_misses",
+      "site": "src/kgspin_loom/build/world_graph.py:521",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/build/world_graph.py:517",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.assemble_world",
+      "to": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "site": "src/kgspin_loom/build/world_graph.py:504",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "to": "kgspin_loom.build.world_graph._resolve_source_paths",
+      "site": "src/kgspin_loom/build/world_graph.py:599",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "to": "kgspin_loom.build.world_graph.assemble_world",
+      "site": "src/kgspin_loom/build/world_graph.py:611",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "to": "kgspin_loom.build.world_graph.resolve_format_loader",
+      "site": "src/kgspin_loom/build/world_graph.py:590",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "to": "kgspin_loom.stitch.naive_join.StitchSpec.from_dict",
+      "site": "src/kgspin_loom/build/world_graph.py:580",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.node_id",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/build/world_graph.py:76",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.resolve_format_loader",
+      "to": "<dispatch>.get",
+      "site": "src/kgspin_loom/build/world_graph.py:273",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "note": "runtime dispatch on 'registry'.get()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.build.world_graph._active_edges",
+      "site": "src/kgspin_loom/build/world_graph.py:837",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.build.world_graph._bfs_bounded",
+      "site": "src/kgspin_loom/build/world_graph.py:868",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.build.world_graph._degree_order",
+      "site": "src/kgspin_loom/build/world_graph.py:873",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.build.world_graph._resolve_focus_seeds",
+      "site": "src/kgspin_loom/build/world_graph.py:851",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.build.world_graph._stitched_seed_ids",
+      "site": "src/kgspin_loom/build/world_graph.py:847",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.serialize_world",
+      "to": "kgspin_loom.stitch.naive_join.StitchedPath.as_wire",
+      "site": "src/kgspin_loom/build/world_graph.py:908",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.naive_join.StitchedPath.as_wire"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.source_from_edge_list",
+      "to": "kgspin_loom.build.world_graph._pick_type",
+      "site": "src/kgspin_loom/build/world_graph.py:179",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.source_from_edge_list",
+      "to": "kgspin_loom.build.world_graph.partition_of",
+      "site": "src/kgspin_loom/build/world_graph.py:188",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.build.world_graph.source_from_edge_list",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/build/world_graph.py:169",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.corroboration.dedupe_independent",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/corroboration.py:164",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.corroboration.noisy_or",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/corroboration.py:178",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.corroboration.to_corroboration_wire",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/corroboration.py:100",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.corroboration.to_legacy_wire",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/corroboration.py:112",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.CompiledQuery",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:426",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._BindAllocator",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:382",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._entity_type_filter",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:389",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._quote_ident",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:401",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_path",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:402",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:392",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.execute",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:440",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.execute",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:441",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.plan",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.compile_query",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:362",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.plan",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealPlan",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:363",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.plan",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:359",
+      "resolution": "static",
+      "kind": "call",
+      "note": "re-export resolved",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter._hop_traversal",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._quote_ident",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:290",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_path",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._hop_traversal",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:312",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_path",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:314",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._glob_to_predicate",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:254",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter._quote_ident",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:238",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "site": "src/kgspin_loom/engine/adapters/surrealdb_adapter.py:258",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry._key",
+      "to": "kgspin_loom.engine.anti_bridge._normalize_pair",
+      "site": "src/kgspin_loom/engine/anti_bridge.py:40",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.is_dead",
+      "to": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry._key",
+      "site": "src/kgspin_loom/engine/anti_bridge.py:48",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.mark_resolved_empty",
+      "to": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry._key",
+      "site": "src/kgspin_loom/engine/anti_bridge.py:44",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_client",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+      "site": "src/kgspin_loom/engine/assembly.py:331",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_client",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/assembly.py:329",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+      "to": "kgspin_loom.engine.assembly.SourceGraph",
+      "site": "src/kgspin_loom/engine/assembly.py:479",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+      "to": "kgspin_loom.engine.assembly._store_key_meta",
+      "site": "src/kgspin_loom/engine/assembly.py:408",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+      "to": "kgspin_loom.engine.assembly.SourceGraph",
+      "site": "src/kgspin_loom/engine/assembly.py:311",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+      "to": "kgspin_loom.engine.assembly._upgrade_born_status",
+      "site": "src/kgspin_loom/engine/assembly.py:280",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "site": "src/kgspin_loom/engine/assembly.py:244",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+      "site": "src/kgspin_loom/engine/assembly.py:354",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/assembly.py:355",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'store'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.register_pending",
+      "to": "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.is_dead",
+      "site": "src/kgspin_loom/engine/assembly.py:533",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.is_dead"
+      ],
+      "note": "runtime dispatch on 'registry'.is_dead()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.AssemblyIndex.register_pending",
+      "to": "kgspin_loom.engine.anti_bridge.DeadGapError",
+      "site": "src/kgspin_loom/engine/assembly.py:538",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly._edge_corroboration_status",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/assembly.py:90",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly._upgrade_born_status",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/assembly.py:120",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.corroboration.Corroborator",
+      "site": "src/kgspin_loom/engine/assembly.py:765",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.assembly._edge_corroboration_status",
+      "site": "src/kgspin_loom/engine/assembly.py:1019",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "site": "src/kgspin_loom/engine/assembly.py:833",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "site": "src/kgspin_loom/engine/assembly.py:742",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "site": "src/kgspin_loom/engine/assembly.py:766",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "site": "src/kgspin_loom/engine/assembly.py:772",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "site": "src/kgspin_loom/engine/assembly.py:872",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view",
+      "to": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/assembly.py:701",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.assembly.resolve_view._edge_score",
+      "to": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "site": "src/kgspin_loom/engine/assembly.py:872",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.graph_cache_presence",
+      "to": "kgspin_loom.engine.cache.GraphCachePresence",
+      "site": "src/kgspin_loom/engine/cache.py:121",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.graph_cache_presence",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/cache.py:117",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.materialize_snapshot",
+      "to": "kgspin_loom.engine.assembly.resolve_view",
+      "site": "src/kgspin_loom/engine/cache.py:164",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.materialize_snapshot",
+      "to": "kgspin_loom.engine.cache._version",
+      "site": "src/kgspin_loom/engine/cache.py:169",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.materialize_snapshot",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot",
+      "site": "src/kgspin_loom/engine/cache.py:168",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot"
+      ],
+      "note": "runtime dispatch on 'store'.save_snapshot()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.materialize_snapshot",
+      "to": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "site": "src/kgspin_loom/engine/cache.py:170",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.open_pinned_view",
+      "to": "kgspin_loom.engine.cache._version",
+      "site": "src/kgspin_loom/engine/cache.py:201",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.open_pinned_view",
+      "to": "kgspin_loom.engine.cache.materialize_snapshot",
+      "site": "src/kgspin_loom/engine/cache.py:208",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.open_pinned_view",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.load_snapshot",
+      "site": "src/kgspin_loom/engine/cache.py:200",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.manifest_store.ManifestStore.load_snapshot"
+      ],
+      "note": "runtime dispatch on 'store'.load_snapshot()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.open_pinned_view",
+      "to": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "site": "src/kgspin_loom/engine/cache.py:202",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.cache.resolve_live_view",
+      "to": "kgspin_loom.engine.assembly.resolve_view",
+      "site": "src/kgspin_loom/engine/cache.py:232",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.admit",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:163",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.admit",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler._estimate_bytes",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:159",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped.__init__",
+      "to": "kgspin_loom.build.builder.BuilderDeps.__init__",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:91",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.builder.BuilderDeps.__init__",
+        "kgspin_loom.build.world_graph.World.__init__",
+        "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.__init__",
+        "kgspin_loom.engine.adapters.surrealdb_adapter._BindAllocator.__init__",
+        "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.__init__",
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped.__init__",
+        "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError.__init__",
+        "kgspin_loom.engine.components._UnionFind.__init__",
+        "kgspin_loom.engine.expansion.ExpansionEngine.__init__",
+        "kgspin_loom.engine.limits.CircuitBreaker.__init__",
+        "kgspin_loom.engine.manifest_store.ManifestStore.__init__",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.__init__",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.__init__",
+        "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.__init__",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.__init__",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.__init__",
+        "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.__init__",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.__init__",
+        "kgspin_loom.stitch.repository.CountingClient.__init__"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.decision_matrix",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.PrimitiveDecision.as_row",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:291",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.compiler.join_spec_compiler.PrimitiveDecision.as_row"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.describe",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.describe",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:300",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.describe",
+        "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.describe"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.describe",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.decision_matrix",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:299",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError.__init__",
+      "to": "kgspin_loom.build.builder.BuilderDeps.__init__",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:244",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.builder.BuilderDeps.__init__",
+        "kgspin_loom.build.world_graph.World.__init__",
+        "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.__init__",
+        "kgspin_loom.engine.adapters.surrealdb_adapter._BindAllocator.__init__",
+        "kgspin_loom.engine.anti_bridge.AntiBridgeRegistry.__init__",
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped.__init__",
+        "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError.__init__",
+        "kgspin_loom.engine.components._UnionFind.__init__",
+        "kgspin_loom.engine.expansion.ExpansionEngine.__init__",
+        "kgspin_loom.engine.limits.CircuitBreaker.__init__",
+        "kgspin_loom.engine.manifest_store.ManifestStore.__init__",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.__init__",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.__init__",
+        "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.__init__",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.__init__",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.__init__",
+        "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.__init__",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.__init__",
+        "kgspin_loom.stitch.repository.CountingClient.__init__"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "<dispatch>.resolve_primitive",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:336",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "note": "runtime dispatch on 'backend'.resolve_primitive()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:354",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.unbounded",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:361",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.unbounded"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:363",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.PrimitiveDecision",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:338",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError",
+      "site": "src/kgspin_loom/engine/compiler/join_spec_compiler.py:347",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._UnionFind.find",
+      "to": "kgspin_loom.engine.components._UnionFind.add",
+      "site": "src/kgspin_loom/engine/components.py:62",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._UnionFind.union",
+      "to": "kgspin_loom.engine.components._UnionFind.find",
+      "site": "src/kgspin_loom/engine/components.py:71",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.components._boundary_score",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/components.py:155",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._boundary_score",
+      "to": "kgspin_loom.engine.components._specificity",
+      "site": "src/kgspin_loom/engine/components.py:156",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._boundary_score",
+      "to": "kgspin_loom.engine.components._technical_bridge",
+      "site": "src/kgspin_loom/engine/components.py:158",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._non_hub_keys",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/components.py:166",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._ranked_keys",
+      "to": "kgspin_loom.engine.components._boundary_score",
+      "site": "src/kgspin_loom/engine/components.py:173",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components._ranked_keys",
+      "to": "kgspin_loom.engine.components._non_hub_keys",
+      "site": "src/kgspin_loom/engine/components.py:173",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components.BoundaryPair",
+      "site": "src/kgspin_loom/engine/components.py:274",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components.BridgeGapReport",
+      "site": "src/kgspin_loom/engine/components.py:290",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components.ComponentPairGap",
+      "site": "src/kgspin_loom/engine/components.py:288",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components.FrontierTarget",
+      "site": "src/kgspin_loom/engine/components.py:297",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components._component_keys",
+      "site": "src/kgspin_loom/engine/components.py:265",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components._entity_type",
+      "site": "src/kgspin_loom/engine/components.py:278",
+      "resolution": "static",
+      "kind": "call",
+      "count": 6
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components._ranked_keys",
+      "site": "src/kgspin_loom/engine/components.py:264",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.components.components",
+      "site": "src/kgspin_loom/engine/components.py:253",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.bridge_gap_report",
+      "to": "kgspin_loom.engine.config.BridgeGapConfig.from_env",
+      "site": "src/kgspin_loom/engine/components.py:254",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.components",
+      "to": "kgspin_loom.engine.components.ComponentLabeling",
+      "site": "src/kgspin_loom/engine/components.py:126",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.components",
+      "to": "kgspin_loom.engine.components._UnionFind",
+      "site": "src/kgspin_loom/engine/components.py:110",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.components",
+      "to": "kgspin_loom.engine.components._UnionFind.find",
+      "site": "src/kgspin_loom/engine/components.py:119",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.components._UnionFind.find"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.components.simulate_admission",
+      "to": "kgspin_loom.engine.components.AdmissionResult",
+      "site": "src/kgspin_loom/engine/components.py:368",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.simulate_admission",
+      "to": "kgspin_loom.engine.components.components",
+      "site": "src/kgspin_loom/engine/components.py:360",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.tag_admission_on_resume",
+      "to": "kgspin_loom.engine.components.components",
+      "site": "src/kgspin_loom/engine/components.py:408",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.components.tag_admission_on_resume",
+      "to": "kgspin_loom.engine.components.simulate_admission",
+      "site": "src/kgspin_loom/engine/components.py:409",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.config.BridgeGapConfig.from_env",
+      "to": "kgspin_loom.engine.config.BridgeGapConfig.validate",
+      "site": "src/kgspin_loom/engine/config.py:226",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.BridgeGapConfig.validate",
+        "kgspin_loom.engine.config.GoGConfig.validate"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.config.BridgeGapConfig.from_env",
+      "to": "kgspin_loom.engine.config._env_int",
+      "site": "src/kgspin_loom/engine/config.py:224",
+      "resolution": "static",
+      "kind": "call",
+      "count": 4
+    },
+    {
+      "from": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "to": "kgspin_loom.engine.config.BridgeGapConfig.validate",
+      "site": "src/kgspin_loom/engine/config.py:153",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.BridgeGapConfig.validate",
+        "kgspin_loom.engine.config.GoGConfig.validate"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "to": "kgspin_loom.engine.config._env_float",
+      "site": "src/kgspin_loom/engine/config.py:149",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "to": "kgspin_loom.engine.config._env_int",
+      "site": "src/kgspin_loom/engine/config.py:136",
+      "resolution": "static",
+      "kind": "call",
+      "count": 8
+    },
+    {
+      "from": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "to": "kgspin_loom.engine.config.detect_container_memory_limit",
+      "site": "src/kgspin_loom/engine/config.py:137",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:127",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:199",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:192",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "to": "kgspin_loom.engine.corroboration_propagation.corpus_of",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:181",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "to": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:180",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "to": "kgspin_loom.engine.corroboration_propagation.promote_corroboration",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:191",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.corroboration_propagation.promote_corroboration",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/corroboration_propagation.py:155",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.__init__",
+      "to": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "site": "src/kgspin_loom/engine/expansion.py:112",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.__init__",
+      "to": "kgspin_loom.engine.limits.CircuitBreaker",
+      "site": "src/kgspin_loom/engine/expansion.py:113",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine._bridges",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for",
+      "site": "src/kgspin_loom/engine/expansion.py:359",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/expansion.py:396",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine._needs_fetch",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.pending_provenance",
+      "site": "src/kgspin_loom/engine/expansion.py:392",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.pending_provenance"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "to": "kgspin_loom.engine.config.GoGConfig.clamp_n",
+      "site": "src/kgspin_loom/engine/expansion.py:336",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.GoGConfig.clamp_n"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "site": "src/kgspin_loom/engine/expansion.py:344",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/expansion.py:211",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.is_materialized",
+      "site": "src/kgspin_loom/engine/expansion.py:228",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.is_materialized"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.config.GoGConfig.clamp_k",
+      "site": "src/kgspin_loom/engine/expansion.py:184",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.GoGConfig.clamp_k"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._bridges",
+      "site": "src/kgspin_loom/engine/expansion.py:294",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._cand_brief",
+      "site": "src/kgspin_loom/engine/expansion.py:291",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+      "site": "src/kgspin_loom/engine/expansion.py:296",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._known_keys",
+      "site": "src/kgspin_loom/engine/expansion.py:194",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._needs_fetch",
+      "site": "src/kgspin_loom/engine/expansion.py:235",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.expansion.LevelResult",
+      "site": "src/kgspin_loom/engine/expansion.py:186",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/expansion.py:278",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.limits.CircuitBreaker.check"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.limits.Telemetry.breaker_triggered",
+      "site": "src/kgspin_loom/engine/expansion.py:239",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.limits.Telemetry.breaker_triggered"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.limits.Telemetry.incr",
+      "site": "src/kgspin_loom/engine/expansion.py:292",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.limits.Telemetry.incr"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "to": "kgspin_loom.engine.scoring.obviousness.rank_bridge_candidates",
+      "site": "src/kgspin_loom/engine/expansion.py:254",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.seed_source_graphs",
+      "site": "src/kgspin_loom/engine/expansion.py:161",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.seed_source_graphs"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "to": "kgspin_loom.engine.config.GoGConfig.clamp_k",
+      "site": "src/kgspin_loom/engine/expansion.py:151",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.GoGConfig.clamp_k"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "to": "kgspin_loom.engine.config.GoGConfig.clamp_n",
+      "site": "src/kgspin_loom/engine/expansion.py:150",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.GoGConfig.clamp_n"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._bridges",
+      "site": "src/kgspin_loom/engine/expansion.py:166",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+      "site": "src/kgspin_loom/engine/expansion.py:168",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:108",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "to": "kgspin_loom.engine.holistic_scorer._calibration_key_tuple",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:106",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer._snap_hop_confidence",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:170",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.recompute_score",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:348",
+      "resolution": "static",
+      "kind": "call",
+      "count": 6
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.recompute_score",
+      "to": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:350",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.reconcile_view",
+      "to": "kgspin_loom.engine.holistic_scorer.recompute_score",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:389",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:256",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:248",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.corroboration.dedupe_independent",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:241",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.corroboration.noisy_or",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:242",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:247",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.engine.holistic_scorer.Score",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:264",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.engine.holistic_scorer.calibration_key",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:246",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "to": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:243",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:290",
+      "resolution": "static",
+      "kind": "call",
+      "count": 5
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.corroboration.dedupe_independent",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:295",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.corroboration.noisy_or",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:297",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:313",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.engine.holistic_scorer.Score",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:332",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "to": "kgspin_loom.engine.holistic_scorer.calibration_key",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:312",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "to": "kgspin_loom.engine.holistic_scorer._snap_hop_confidence",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:192",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:195",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:208",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEdge",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:197",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+      "site": "src/kgspin_loom/engine/holistic_scorer.py:201",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.lenses.BridgeRule.from_join_spec",
+      "to": "kgspin_loom.engine.lenses.BridgeRule.from_entity_types",
+      "site": "src/kgspin_loom/engine/lenses/__init__.py:62",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.limits.CircuitBreaker.__init__",
+      "to": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "site": "src/kgspin_loom/engine/limits.py:112",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.limits.CircuitBreaker.__init__",
+      "to": "kgspin_loom.engine.limits.Telemetry",
+      "site": "src/kgspin_loom/engine/limits.py:114",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "to": "kgspin_loom.engine.limits.Telemetry.breaker_triggered",
+      "site": "src/kgspin_loom/engine/limits.py:131",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.limits.Telemetry.breaker_triggered"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.engine.limits.Telemetry.breaker_triggered",
+      "to": "kgspin_loom.engine.limits.Telemetry.incr",
+      "site": "src/kgspin_loom/engine/limits.py:82",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.all_snapshots",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:294",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.archive",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:125",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.create",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "site": "src/kgspin_loom/engine/manifest_store.py:174",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.delete",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:141",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.list_by_status",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:93",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.list_by_status",
+      "to": "kgspin_loom.stitch.er.snapper.PeerSurface.from_row",
+      "site": "src/kgspin_loom/engine/manifest_store.py:97",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.er.snapper.PeerSurface.from_row"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.list_seeds_and_saved",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:105",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.load",
+      "to": "kgspin_loom.stitch.er.snapper.PeerSurface.from_row",
+      "site": "src/kgspin_loom/engine/manifest_store.py:89",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.er.snapper.PeerSurface.from_row"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.load_snapshot",
+      "to": "kgspin_loom.engine.manifest_store.snapshot_id_for",
+      "site": "src/kgspin_loom/engine/manifest_store.py:281",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.purge_archived",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.delete",
+      "site": "src/kgspin_loom/engine/manifest_store.py:161",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.purge_archived",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:156",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:80",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.save_drift",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:286",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot",
+      "to": "kgspin_loom.engine.manifest_store.snapshot_id_for",
+      "site": "src/kgspin_loom/engine/manifest_store.py:254",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/manifest_store.py:263",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.swap_source_graph",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.load",
+      "site": "src/kgspin_loom/engine/manifest_store.py:213",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.swap_source_graph",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "site": "src/kgspin_loom/engine/manifest_store.py:236",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.ManifestStore.swap_source_graph",
+      "to": "kgspin_loom.engine.manifest_store.SourceGraphSwapError",
+      "site": "src/kgspin_loom/engine/manifest_store.py:215",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.admits",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.admitted_signals",
+      "site": "src/kgspin_loom/engine/merge_policy.py:154",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.admits",
+      "site": "src/kgspin_loom/engine/merge_policy.py:224",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.admitted_signals",
+      "site": "src/kgspin_loom/engine/merge_policy.py:198",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.cca_threshold",
+      "site": "src/kgspin_loom/engine/merge_policy.py:200",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+      "site": "src/kgspin_loom/engine/merge_policy.py:194",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.ris_threshold",
+      "site": "src/kgspin_loom/engine/merge_policy.py:199",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.admitted_signals",
+      "site": "src/kgspin_loom/engine/merge_policy.py:163",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/engine/merge_policy.py:287",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy._surface_plural_folded",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/engine/merge_policy.py:303",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.lenses.BridgeRule.admits",
+      "site": "src/kgspin_loom/engine/merge_policy.py:389",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.lenses.BridgeRule.admits",
+        "kgspin_loom.engine.merge_policy.MergePolicy.admits"
+      ],
+      "note": "runtime dispatch on 'policy'.admits()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+      "site": "src/kgspin_loom/engine/merge_policy.py:363",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.merge_policy.MergePolicy.is_identity"
+      ],
+      "note": "runtime dispatch on 'policy'.is_identity()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy._find",
+      "site": "src/kgspin_loom/engine/merge_policy.py:458",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy._is_master_node",
+      "site": "src/kgspin_loom/engine/merge_policy.py:404",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+      "site": "src/kgspin_loom/engine/merge_policy.py:406",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy._surface_plural_folded",
+      "site": "src/kgspin_loom/engine/merge_policy.py:439",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "to": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "site": "src/kgspin_loom/engine/merge_policy.py:388",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+      "site": "src/kgspin_loom/engine/merge_policy.py:239",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint"
+      ],
+      "note": "runtime dispatch on 'policy'.fingerprint()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "to": "kgspin_loom.engine.corroboration_propagation.corpus_of",
+      "site": "src/kgspin_loom/engine/merge_policy.py:258",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "to": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "site": "src/kgspin_loom/engine/merge_policy.py:257",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.cca_threshold",
+      "site": "src/kgspin_loom/engine/merge_policy.py:261",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.merge_policy.MergePolicy.cca_threshold"
+      ],
+      "note": "runtime dispatch on 'policy'.cca_threshold()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "to": "kgspin_loom.engine.merge_policy.MergePolicy.ris_threshold",
+      "site": "src/kgspin_loom/engine/merge_policy.py:259",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.merge_policy.MergePolicy.ris_threshold"
+      ],
+      "note": "runtime dispatch on 'policy'.ris_threshold()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.default_scorer",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:160",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.default_scorer",
+      "to": "kgspin_loom.engine.scoring.obviousness.BridgeCandidate",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:162",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.default_scorer",
+      "to": "kgspin_loom.engine.scoring.obviousness._specificity",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:161",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.random_baseline_accuracy",
+      "to": "kgspin_loom.engine.scoring.obviousness.pairwise_discovery_accuracy",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:222",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.score_bridge",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:100",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.score_bridge",
+      "to": "kgspin_loom.engine.scoring.obviousness.BridgeCandidate",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:130",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.score_bridge",
+      "to": "kgspin_loom.engine.scoring.obviousness._specificity",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:101",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.scorer_baseline_report",
+      "to": "kgspin_loom.engine.scoring.obviousness.ScorerBaselineReport",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:284",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.scorer_baseline_report",
+      "to": "kgspin_loom.engine.scoring.obviousness.pairwise_discovery_accuracy",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:270",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.scoring.obviousness.scorer_baseline_report",
+      "to": "kgspin_loom.engine.scoring.obviousness.random_baseline_accuracy",
+      "site": "src/kgspin_loom/engine/scoring/obviousness.py:271",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.assemble_index",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+      "site": "src/kgspin_loom/engine/service.py:55",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for",
+      "site": "src/kgspin_loom/engine/service.py:232",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+      "site": "src/kgspin_loom/engine/service.py:198",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.assembly.resolve_view",
+      "site": "src/kgspin_loom/engine/service.py:243",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.cache.materialize_snapshot",
+      "site": "src/kgspin_loom/engine/service.py:239",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+      "site": "src/kgspin_loom/engine/service.py:234",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry"
+      ],
+      "note": "runtime dispatch on 'engine'._frontier_entry()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "site": "src/kgspin_loom/engine/service.py:236",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine.expand"
+      ],
+      "note": "runtime dispatch on 'engine'.expand()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "site": "src/kgspin_loom/engine/service.py:224",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine.start"
+      ],
+      "note": "runtime dispatch on 'engine'.start()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.expansion.LevelResult.to_event",
+      "site": "src/kgspin_loom/engine/service.py:254",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.expansion.LevelResult.to_event"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "site": "src/kgspin_loom/engine/service.py:238",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.manifest_store.ManifestStore.save"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.service.make_engine",
+      "site": "src/kgspin_loom/engine/service.py:223",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.engine.service.snap_world",
+      "site": "src/kgspin_loom/engine/service.py:216",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/engine/service.py:212",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/engine/service.py:197",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'store'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.snapping.origin.OriginSnapper.snap",
+      "site": "src/kgspin_loom/engine/service.py:219",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.origin.OriginSnapper.snap",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap"
+      ],
+      "note": "runtime dispatch on 'snapper'.snap()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.build_world_graph",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+      "site": "src/kgspin_loom/engine/service.py:211",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.grow_live",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex.register_pending",
+      "site": "src/kgspin_loom/engine/service.py:356",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.register_pending"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.grow_live",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+      "site": "src/kgspin_loom/engine/service.py:387",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry"
+      ],
+      "note": "runtime dispatch on 'engine'._frontier_entry()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.grow_live",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "site": "src/kgspin_loom/engine/service.py:393",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine.expand_level"
+      ],
+      "note": "runtime dispatch on 'engine'.expand_level()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.grow_live",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "site": "src/kgspin_loom/engine/service.py:395",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.manifest_store.ManifestStore.save"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.iter_expansion_frames",
+      "to": "kgspin_loom.engine.config.GoGConfig.clamp_n",
+      "site": "src/kgspin_loom/engine/service.py:278",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.config.GoGConfig.clamp_n"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.iter_expansion_frames",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "site": "src/kgspin_loom/engine/service.py:301",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.expansion.ExpansionEngine.expand_level"
+      ],
+      "note": "runtime dispatch on 'engine'.expand_level()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.iter_expansion_frames",
+      "to": "kgspin_loom.engine.expansion.LevelResult.to_event",
+      "site": "src/kgspin_loom/engine/service.py:304",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.expansion.LevelResult.to_event"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.iter_expansion_frames",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+      "site": "src/kgspin_loom/engine/service.py:303",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.manifest_store.ManifestStore.save"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.engine.service.make_engine",
+      "to": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "site": "src/kgspin_loom/engine/service.py:68",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.make_engine",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine",
+      "site": "src/kgspin_loom/engine/service.py:66",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.engine.service.snap_world",
+      "to": "kgspin_loom.snapping.origin.OriginSnapper.snap",
+      "site": "src/kgspin_loom/engine/service.py:104",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.origin.OriginSnapper.snap",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap"
+      ],
+      "note": "runtime dispatch on 'snapper'.snap()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.join_params_from_spec",
+      "to": "kgspin_loom.join_strategies.no_op_parity.NoOpJoinParams",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:151",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:203",
+      "resolution": "static",
+      "kind": "construct",
+      "note": "re-export resolved",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.plan",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:205",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter.plan"
+      ],
+      "note": "runtime dispatch on 'adapter'.plan()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.describe",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:231",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.describe",
+        "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan.describe"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.join_strategies.no_op_parity.ParityResult",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:241",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.join_strategies.no_op_parity.join_params_from_spec",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:207",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.join_strategies.no_op_parity.legacy_no_op_join_spec",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:202",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "to": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "site": "src/kgspin_loom/join_strategies/no_op_parity.py:219",
+      "resolution": "static",
+      "kind": "call",
+      "note": "re-export resolved",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.contract.project_provenance",
+      "to": "kgspin_loom.provenance.contract.is_grounded",
+      "site": "src/kgspin_loom/provenance/contract.py:149",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.contract.project_provenance",
+      "to": "kgspin_loom.provenance.contract.project_source_span",
+      "site": "src/kgspin_loom/provenance/contract.py:145",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.contract.project_provenance",
+      "to": "kgspin_loom.provenance.contract.validate_provenance",
+      "site": "src/kgspin_loom/provenance/contract.py:143",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.stitch_provenance.join_spec_canonical_dict",
+      "to": "<dispatch>.model_dump",
+      "site": "src/kgspin_loom/provenance/stitch_provenance.py:59",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "note": "runtime dispatch on 'spec'.model_dump()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.stitch_provenance.join_spec_content_hash",
+      "to": "kgspin_loom.provenance.stitch_provenance.join_spec_canonical_dict",
+      "site": "src/kgspin_loom/provenance/stitch_provenance.py:72",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.provenance.stitch_provenance.stitch_provenance",
+      "to": "kgspin_loom.provenance.stitch_provenance.join_spec_content_hash",
+      "site": "src/kgspin_loom/provenance/stitch_provenance.py:90",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.audit.precision_from_audit",
+      "to": "kgspin_loom.snapping.audit.PrecisionReadout",
+      "site": "src/kgspin_loom/snapping/audit.py:88",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.audit.precision_from_audit",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "site": "src/kgspin_loom/snapping/audit.py:93",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.audit.stratified_precision",
+      "to": "kgspin_loom.snapping.audit.precision_from_audit",
+      "site": "src/kgspin_loom/snapping/audit.py:153",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.BridgedEntityView.bridge_key",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:104",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.BridgedEntityView.restore",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:123",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:155",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view._promote_identity_on_snap",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:59",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.authority_for_method",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:227",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:173",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "to": "kgspin_loom.snapping.bridged_view._promote_identity_on_snap",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:202",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "to": "kgspin_loom.snapping.trust.render_inherited_fields",
+      "site": "src/kgspin_loom/snapping/bridged_view.py:209",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.__init__",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/candidates.py:185",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "site": "src/kgspin_loom/snapping/candidates.py:200",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/candidates.py:190",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider._unicorn_rows",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/snapping/candidates.py:243",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.candidates.SurrealCandidateProvider._unicorn_rows",
+      "site": "src/kgspin_loom/snapping/candidates.py:236",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.candidates.master_candidate_from_row",
+      "site": "src/kgspin_loom/snapping/candidates.py:233",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.candidates.search_variants",
+      "site": "src/kgspin_loom/snapping/candidates.py:230",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.candidates.unicorn_candidate",
+      "site": "src/kgspin_loom/snapping/candidates.py:237",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "site": "src/kgspin_loom/snapping/candidates.py:238",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.load_fixture_masters",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/snapping/candidates.py:256",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.master_candidate_from_row",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/snapping/candidates.py:105",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.master_search_terms_from_client",
+      "to": "<dispatch>.fetch_all",
+      "site": "src/kgspin_loom/snapping/candidates.py:291",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "note": "runtime dispatch on 'client'.fetch_all()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.master_search_terms_from_client",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/snapping/candidates.py:293",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.unicorn_candidate",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/snapping/candidates.py:130",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/engine.py:36",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+      "site": "src/kgspin_loom/snapping/engine.py:37",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+      "site": "src/kgspin_loom/snapping/engine.py:39",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine._resolution",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "site": "src/kgspin_loom/snapping/engine.py:105",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine._resolution",
+      "to": "kgspin_loom.snapping.models.resolution.no_snap",
+      "site": "src/kgspin_loom/snapping/engine.py:97",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "to": "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+      "site": "src/kgspin_loom/snapping/engine.py:49",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.candidates",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine._resolution",
+      "site": "src/kgspin_loom/snapping/engine.py:58",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
+      "site": "src/kgspin_loom/snapping/engine.py:51",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "site": "src/kgspin_loom/snapping/engine.py:70",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "to": "kgspin_loom.snapping.io.shadow_writer.LiveGraphWriteBlocked",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:69",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:72",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:67",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.metrics",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.rejected",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:116",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.metrics",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.snapped",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:115",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.proposed_snaps",
+      "to": "kgspin_loom.build.entity_resolution.CanonicalizationReport.as_dict",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:141",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.build.entity_resolution.CanonicalizationReport.as_dict",
+        "kgspin_loom.build.entity_resolution.PairwiseMergeAudit.as_dict",
+        "kgspin_loom.engine.cache.GraphCachePresence.as_dict",
+        "kgspin_loom.engine.scoring.obviousness.ScorerBaselineReport.as_dict",
+        "kgspin_loom.snapping.models.resolution.Resolution.as_dict",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.as_dict",
+        "kgspin_loom.stitch.er.audit.CrossTypeGateResult.as_dict",
+        "kgspin_loom.stitch.er.audit.GoldDensityReadout.as_dict",
+        "kgspin_loom.stitch.er.audit.NormalizationArtifact.as_dict",
+        "kgspin_loom.stitch.er.snapper.CrossTypeRejection.as_dict",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnap.as_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.write_json",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.metrics",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:148",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.write_json",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.proposed_snaps",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:148",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.dry_run",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:160",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many"
+      ],
+      "note": "runtime dispatch on 'engine'.propose_many()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.dry_run",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:159",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.dry_run",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.record_many",
+      "site": "src/kgspin_loom/snapping/io/shadow_writer.py:160",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.record_many"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible",
+      "site": "src/kgspin_loom/snapping/matchers/base.py:46",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "to": "kgspin_loom.snapping.type_policy.default_policy",
+      "site": "src/kgspin_loom/snapping/matchers/base.py:46",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:44",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+      "to": "kgspin_loom.snapping.config.snap_method_for_key_type",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:108",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:98",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:103",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:50",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:73",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:48",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:102",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:108",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 4
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:119",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:118",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:106",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.calibrate",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:177",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.calibrate",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:178",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.calibrate",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:176",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.jaro",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:88",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.models.resolution.Resolution.__post_init__",
+      "to": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "site": "src/kgspin_loom/snapping/models/resolution.py:131",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.models.resolution.no_snap",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "site": "src/kgspin_loom/snapping/models/resolution.py:177",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize._load_cached",
+      "to": "kgspin_loom.snapping.normalize.load_normalization_policy",
+      "site": "src/kgspin_loom/snapping/normalize.py:112",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize._normalize",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/snapping/normalize.py:173",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.default_policy",
+      "to": "kgspin_loom.snapping.normalize._load_cached",
+      "site": "src/kgspin_loom/snapping/normalize.py:143",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.load_normalization_policy",
+      "to": "kgspin_loom.snapping.candidates.MasterRowSpec.from_dict",
+      "site": "src/kgspin_loom/snapping/normalize.py:107",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.candidates.MasterRowSpec.from_dict",
+        "kgspin_loom.snapping.normalize.NormalizationPolicy.from_dict",
+        "kgspin_loom.stitch.naive_join.Graph.from_dict",
+        "kgspin_loom.stitch.naive_join.StitchSpec.from_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "to": "kgspin_loom.snapping.normalize._normalize",
+      "site": "src/kgspin_loom/snapping/normalize.py:155",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "to": "kgspin_loom.snapping.normalize.default_policy",
+      "site": "src/kgspin_loom/snapping/normalize.py:154",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "to": "kgspin_loom.snapping.normalize._normalize",
+      "site": "src/kgspin_loom/snapping/normalize.py:169",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "to": "kgspin_loom.snapping.normalize.default_policy",
+      "site": "src/kgspin_loom/snapping/normalize.py:168",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.normalize.scoped_policy",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.reset",
+      "site": "src/kgspin_loom/snapping/normalize.py:131",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.reset"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginBridgedView.restore",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView.restore",
+      "site": "src/kgspin_loom/snapping/origin.py:341",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.restore",
+        "kgspin_loom.snapping.origin.OriginBridgedView.restore"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/snapping/origin.py:344",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 4
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.origin.InheritedEdgeSpec",
+      "site": "src/kgspin_loom/snapping/origin.py:233",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.origin.OriginMaster",
+      "site": "src/kgspin_loom/snapping/origin.py:243",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.origin._entity_attr",
+      "site": "src/kgspin_loom/snapping/origin.py:194",
+      "resolution": "static",
+      "kind": "call",
+      "count": 9
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.origin._first_source_doc",
+      "site": "src/kgspin_loom/snapping/origin.py:246",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "site": "src/kgspin_loom/snapping/origin.py:238",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "site": "src/kgspin_loom/snapping/origin.py:249",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+      "to": "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+      "site": "src/kgspin_loom/snapping/origin.py:401",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.candidates",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "site": "src/kgspin_loom/snapping/origin.py:401",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/origin.py:402",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "site": "src/kgspin_loom/snapping/origin.py:402",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.__init__",
+      "to": "kgspin_loom.snapping.origin.OriginSnapConfig",
+      "site": "src/kgspin_loom/snapping/origin.py:398",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "site": "src/kgspin_loom/snapping/origin.py:452",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.origin.InheritedEdge",
+      "site": "src/kgspin_loom/snapping/origin.py:504",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.origin.OriginBridgedView",
+      "site": "src/kgspin_loom/snapping/origin.py:516",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.origin.OriginGraphIndex.master_for",
+      "site": "src/kgspin_loom/snapping/origin.py:456",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.origin.OriginGraphIndex.master_for"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.origin._no_snap_origin_view",
+      "site": "src/kgspin_loom/snapping/origin.py:454",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+      "site": "src/kgspin_loom/snapping/origin.py:480",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEdge",
+      "site": "src/kgspin_loom/snapping/origin.py:470",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+      "site": "src/kgspin_loom/snapping/origin.py:462",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.snap_chain.capped_below_floor",
+      "site": "src/kgspin_loom/snapping/origin.py:485",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.trust.TrustedField",
+      "site": "src/kgspin_loom/snapping/origin.py:499",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "site": "src/kgspin_loom/snapping/origin.py:491",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.from_view",
+      "to": "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+      "site": "src/kgspin_loom/snapping/origin.py:418",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.origin.OriginGraphIndex.from_view",
+        "kgspin_loom.snapping.origin.OriginSnapper.from_view",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.snap",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "site": "src/kgspin_loom/snapping/origin.py:438",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.snap",
+      "to": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "site": "src/kgspin_loom/snapping/origin.py:443",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.snap_many",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+      "site": "src/kgspin_loom/snapping/origin.py:447",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin.OriginSnapper.snap_many",
+      "to": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "site": "src/kgspin_loom/snapping/origin.py:447",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin._no_snap_origin_view",
+      "to": "kgspin_loom.snapping.origin.OriginBridgedView",
+      "site": "src/kgspin_loom/snapping/origin.py:365",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.origin._no_snap_origin_view",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "site": "src/kgspin_loom/snapping/origin.py:367",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.__init__",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:179",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.__init__",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:177",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'store'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.__init__",
+      "to": "kgspin_loom.snapping.port_candidates.index_masters",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:178",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates",
+      "to": "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:193",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.candidates",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:189",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+      "to": "kgspin_loom.snapping.port_candidates.index_masters",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:188",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.candidates_from_iterable",
+      "to": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:204",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:125",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "to": "kgspin_loom.snapping.port_candidates._alias_pairs",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:114",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.port_candidates.index_masters",
+      "to": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "site": "src/kgspin_loom/snapping/port_candidates.py:153",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/readtime.py:55",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "site": "src/kgspin_loom/snapping/readtime.py:55",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "site": "src/kgspin_loom/snapping/readtime.py:52",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.__init__",
+      "to": "kgspin_loom.snapping.port_candidates.PortCandidateProvider",
+      "site": "src/kgspin_loom/snapping/readtime.py:53",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.blast_radius",
+      "to": "kgspin_loom.snapping.audit.blast_radius",
+      "site": "src/kgspin_loom/snapping/readtime.py:121",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.blast_radius",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many",
+      "site": "src/kgspin_loom/snapping/readtime.py:121",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/snapping/readtime.py:75",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "site": "src/kgspin_loom/snapping/readtime.py:75",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "site": "src/kgspin_loom/snapping/readtime.py:72",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+      "to": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+      "site": "src/kgspin_loom/snapping/readtime.py:73",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "site": "src/kgspin_loom/snapping/readtime.py:88",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "site": "src/kgspin_loom/snapping/readtime.py:87",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+      "site": "src/kgspin_loom/snapping/readtime.py:96",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "site": "src/kgspin_loom/snapping/readtime.py:95",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "site": "src/kgspin_loom/snapping/readtime.py:110",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+      "site": "src/kgspin_loom/snapping/readtime.py:107",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap_many",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "site": "src/kgspin_loom/snapping/readtime.py:114",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap_many",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose_many",
+      "site": "src/kgspin_loom/snapping/readtime.py:115",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.search.SearchResults.to_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/snapping/search.py:75",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.search.SearchResults.to_dict",
+      "to": "kgspin_loom.snapping.search._entity_dict",
+      "site": "src/kgspin_loom/snapping/search.py:72",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.search.SearchResults.to_dict",
+      "to": "kgspin_loom.snapping.search._rel_dict",
+      "site": "src/kgspin_loom/snapping/search.py:73",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.search.sectioned_search",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/snapping/search.py:117",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'store'.query()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.search.sectioned_search",
+      "to": "kgspin_loom.snapping.search.SearchResults",
+      "site": "src/kgspin_loom/snapping/search.py:115",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.snap_chain.SnapChain.extend",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "site": "src/kgspin_loom/snapping/snap_chain.py:139",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/snapping/snap_chain.py:182",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/snapping/snap_chain.py:107",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "site": "src/kgspin_loom/snapping/trust.py:87",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.trust.TrustPolicy.is_authoritative",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+      "site": "src/kgspin_loom/snapping/trust.py:99",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.trust.authority_of",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+      "site": "src/kgspin_loom/snapping/trust.py:118",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.trust.TrustPolicy.authority_of"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.trust.render_inherited_fields",
+      "to": "kgspin_loom.snapping.trust.TrustedField",
+      "site": "src/kgspin_loom/snapping/trust.py:163",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.trust.render_inherited_fields",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "site": "src/kgspin_loom/snapping/trust.py:162",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "site": "src/kgspin_loom/snapping/type_policy.py:102",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "to": "kgspin_loom.snapping.type_policy._norm_type",
+      "site": "src/kgspin_loom/snapping/type_policy.py:99",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible",
+      "to": "kgspin_loom.snapping.type_policy._norm_type",
+      "site": "src/kgspin_loom/snapping/type_policy.py:114",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "site": "src/kgspin_loom/snapping/type_policy.py:138",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.master_types_for",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "site": "src/kgspin_loom/snapping/type_policy.py:132",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.same_class",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "site": "src/kgspin_loom/snapping/type_policy.py:146",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.shared_class_name",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+      "site": "src/kgspin_loom/snapping/type_policy.py:151",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy._load_cached",
+      "to": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "site": "src/kgspin_loom/snapping/type_policy.py:207",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.default_policy",
+      "to": "kgspin_loom.snapping.type_policy._load_cached",
+      "site": "src/kgspin_loom/snapping/type_policy.py:222",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "to": "<dispatch>.get",
+      "site": "src/kgspin_loom/snapping/type_policy.py:193",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "note": "runtime dispatch on 'spec'.get()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "to": "kgspin_loom.snapping.type_policy.TypeClass",
+      "site": "src/kgspin_loom/snapping/type_policy.py:190",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+      "site": "src/kgspin_loom/snapping/type_policy.py:197",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "to": "kgspin_loom.snapping.type_policy._norm_type",
+      "site": "src/kgspin_loom/snapping/type_policy.py:192",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.count_cross_type_opportunities",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for",
+      "site": "src/kgspin_loom/stitch/er/audit.py:199",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for"
+      ],
+      "note": "runtime dispatch on 'policy'.class_names_for()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.count_cross_type_opportunities",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/stitch/er/audit.py:202",
+      "resolution": "static",
+      "kind": "call",
+      "note": "re-export resolved",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.evaluate_gate",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "site": "src/kgspin_loom/stitch/er/audit.py:138",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.evaluate_gate",
+      "to": "kgspin_loom.stitch.er.audit.CrossTypeGateResult",
+      "site": "src/kgspin_loom/stitch/er/audit.py:128",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.gold_density_readout",
+      "to": "kgspin_loom.stitch.er.audit.GoldDensityReadout",
+      "site": "src/kgspin_loom/stitch/er/audit.py:228",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.gold_density_readout",
+      "to": "kgspin_loom.stitch.er.audit.count_cross_type_opportunities",
+      "site": "src/kgspin_loom/stitch/er/audit.py:214",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.normalization_artifact_scan",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/stitch/er/audit.py:264",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.normalization_artifact_scan",
+      "to": "kgspin_loom.stitch.er.audit.NormalizationArtifact",
+      "site": "src/kgspin_loom/stitch/er/audit.py:279",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.bridge.apply_snaps",
+      "to": "kgspin_loom.stitch.er.bridge._index_snaps",
+      "site": "src/kgspin_loom/stitch/er/bridge.py:43",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.bridge.revert_snaps",
+      "to": "kgspin_loom.stitch.er.bridge._index_snaps",
+      "site": "src/kgspin_loom/stitch/er/bridge.py:72",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.bridge.snap_revert_statements",
+      "to": "kgspin_loom.stitch.er.bridge._snap_ckey",
+      "site": "src/kgspin_loom/stitch/er/bridge.py:126",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.bridge.snap_update_statements",
+      "to": "kgspin_loom.stitch.er.bridge._snap_ckey",
+      "site": "src/kgspin_loom/stitch/er/bridge.py:107",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.lineage.MergeLineage.restored_bridge_key",
+      "to": "kgspin_loom.stitch.er.lineage.canonical_key_for",
+      "site": "src/kgspin_loom/stitch/er/lineage.py:84",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.lineage.MergeLineageLog.as_dicts",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/stitch/er/lineage.py:155",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.lineage.MergeLineageLog.reverse_all",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineage.reverse",
+      "site": "src/kgspin_loom/stitch/er/lineage.py:150",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.er.lineage.MergeLineage.reverse"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.lineage.MergeLineageLog.undo",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineage.reverse",
+      "site": "src/kgspin_loom/stitch/er/lineage.py:145",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.er.lineage.MergeLineage.reverse"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.lineage.canonical_key_for",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/stitch/er/lineage.py:39",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnap.as_dict",
+      "to": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:98",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.to_dict",
+        "kgspin_loom.snapping.bridged_view.BridgedEntityView.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdge.to_dict",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec.to_dict",
+        "kgspin_loom.snapping.origin.OriginBridgedView.to_dict",
+        "kgspin_loom.snapping.search.SearchResults.to_dict",
+        "kgspin_loom.snapping.search.SearchSectionNote.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapChain.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEdge.to_dict",
+        "kgspin_loom.snapping.snap_chain.SnapEvidence.to_dict",
+        "kgspin_loom.snapping.trust.TrustedField.to_dict",
+        "kgspin_loom.stitch.er.lineage.MergeLineage.to_dict"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.__init__",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:129",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.__init__",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:130",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.__init__",
+      "to": "kgspin_loom.snapping.type_policy.default_policy",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:128",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:191",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:179",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:183",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:149",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.master_types_for",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:144",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.master_types_for"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:252",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:280",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:241",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:244",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.shared_class_name",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:279",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.shared_class_name"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineage",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:282",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeRejection",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:250",
+      "resolution": "static",
+      "kind": "call",
+      "count": 4
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:294",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.stitch.er.snapper._norm",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:262",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "to": "kgspin_loom.stitch.er.snapper._strong_identity",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:272",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:216",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:226",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.er.snapper._strong_identity",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:322",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.Graph.node_keys",
+      "to": "kgspin_loom.stitch.naive_join._node_key",
+      "site": "src/kgspin_loom/stitch/naive_join.py:176",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.JoinGuard.allows",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+      "site": "src/kgspin_loom/stitch/naive_join.py:398",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "to": "kgspin_loom.stitch.naive_join.JoinPolicy",
+      "site": "src/kgspin_loom/stitch/naive_join.py:361",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "to": "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence",
+      "site": "src/kgspin_loom/stitch/naive_join.py:371",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "to": "kgspin_loom.stitch.naive_join.surface_graph_frequency",
+      "site": "src/kgspin_loom/stitch/naive_join.py:382",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.JoinGuard.build._earn",
+      "to": "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence",
+      "site": "src/kgspin_loom/stitch/naive_join.py:371",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.NodeIndex.build",
+      "to": "kgspin_loom.stitch.naive_join._node_key",
+      "site": "src/kgspin_loom/stitch/naive_join.py:190",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.NodeIndex.has",
+      "to": "kgspin_loom.stitch.naive_join._node_key",
+      "site": "src/kgspin_loom/stitch/naive_join.py:196",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.StitchedPath.as_wire",
+      "to": "kgspin_loom.stitch.naive_join.StitchedPath.render",
+      "site": "src/kgspin_loom/stitch/naive_join.py:602",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.join_statistics",
+      "to": "kgspin_loom.stitch.naive_join.Graph.node_keys",
+      "site": "src/kgspin_loom/stitch/naive_join.py:450",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.naive_join.Graph.node_keys"
+      ],
+      "note": "method resolved by unique short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.join_statistics",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+      "site": "src/kgspin_loom/stitch/naive_join.py:456",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.stitch.naive_join.JoinGuard.block_reason"
+      ],
+      "note": "runtime dispatch on 'guard'.block_reason()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.join_statistics",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "site": "src/kgspin_loom/stitch/naive_join.py:447",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.stitch.naive_join.JoinGuard.build",
+        "kgspin_loom.stitch.naive_join.NodeIndex.build"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.join_statistics",
+      "to": "kgspin_loom.stitch.naive_join.JoinStatistics",
+      "site": "src/kgspin_loom/stitch/naive_join.py:448",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.key_normalize",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/stitch/naive_join.py:121",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.near_misses",
+      "to": "kgspin_loom.stitch.naive_join.NearMiss",
+      "site": "src/kgspin_loom/stitch/naive_join.py:789",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.near_misses",
+      "to": "kgspin_loom.stitch.naive_join._orientations",
+      "site": "src/kgspin_loom/stitch/naive_join.py:765",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.near_misses",
+      "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
+      "site": "src/kgspin_loom/stitch/naive_join.py:764",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.near_misses",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "site": "src/kgspin_loom/stitch/naive_join.py:755",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "to": "kgspin_loom.stitch.plural.default_plural_exceptions",
+      "site": "src/kgspin_loom/stitch/naive_join.py:102",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "to": "kgspin_loom.stitch.plural.strip_trailing_plural",
+      "site": "src/kgspin_loom/stitch/naive_join.py:103",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard.allows",
+      "site": "src/kgspin_loom/stitch/naive_join.py:684",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.stitch.naive_join.JoinGuard.allows"
+      ],
+      "note": "runtime dispatch on 'guard'.allows()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join.StitchedPath",
+      "site": "src/kgspin_loom/stitch/naive_join.py:691",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join._orientations",
+      "site": "src/kgspin_loom/stitch/naive_join.py:659",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
+      "site": "src/kgspin_loom/stitch/naive_join.py:657",
+      "resolution": "static",
+      "kind": "call",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "site": "src/kgspin_loom/stitch/naive_join.py:660",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "site": "src/kgspin_loom/stitch/naive_join.py:661",
+      "resolution": "static",
+      "kind": "call",
+      "count": 3
+    },
+    {
+      "from": "kgspin_loom.stitch.plural._load_cached",
+      "to": "kgspin_loom.stitch.plural.load_plural_exceptions",
+      "site": "src/kgspin_loom/stitch/plural.py:160",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.plural._load_irregulars_cached",
+      "to": "kgspin_loom.stitch.plural.load_plural_irregulars",
+      "site": "src/kgspin_loom/stitch/plural.py:165",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.plural.default_plural_exceptions",
+      "to": "kgspin_loom.stitch.plural._load_cached",
+      "site": "src/kgspin_loom/stitch/plural.py:175",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.plural.default_plural_irregulars",
+      "to": "kgspin_loom.stitch.plural._load_irregulars_cached",
+      "site": "src/kgspin_loom/stitch/plural.py:184",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.plural.strip_trailing_plural",
+      "to": "kgspin_loom.stitch.plural.default_plural_exceptions",
+      "site": "src/kgspin_loom/stitch/plural.py:222",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.plural.strip_trailing_plural",
+      "to": "kgspin_loom.stitch.plural.default_plural_irregulars",
+      "site": "src/kgspin_loom/stitch/plural.py:225",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.CountingClient.query",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/stitch/repository.py:45",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository._require_identifier",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
+      "site": "src/kgspin_loom/stitch/repository.py:26",
+      "resolution": "dynamic",
+      "kind": "call",
+      "candidates": [
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+      ],
+      "note": "method ambiguous by short name",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.graphs_by_domain",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/stitch/repository.py:58",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.graphs_by_domain",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "site": "src/kgspin_loom/stitch/repository.py:85",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.partition_graphs",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/stitch/repository.py:103",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.partition_graphs",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "site": "src/kgspin_loom/stitch/repository.py:114",
+      "resolution": "static",
+      "kind": "construct",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.stitch.repository.partition_graphs",
+      "to": "kgspin_loom.stitch.repository._require_identifier",
+      "site": "src/kgspin_loom/stitch/repository.py:102",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex._uncollapsed_view",
+      "to": "kgspin_loom.storage.views.CanonicalIndex._member",
+      "site": "src/kgspin_loom/storage/views.py:141",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.from_client",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/storage/views.py:81",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.from_client",
+      "to": "kgspin_loom.storage.views.CanonicalIndex.from_rows",
+      "site": "src/kgspin_loom/storage/views.py:82",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.from_rows",
+      "to": "kgspin_loom.storage.views.canonical_of",
+      "site": "src/kgspin_loom/storage/views.py:66",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.live_raw_members",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+      "site": "src/kgspin_loom/storage/views.py:211",
+      "resolution": "dynamic",
+      "kind": "dispatch",
+      "candidates": [
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ],
+      "note": "runtime dispatch on 'client'.query()",
+      "count": 2
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.resolve_view",
+      "to": "kgspin_loom.storage.views.CanonicalIndex._collapse",
+      "site": "src/kgspin_loom/storage/views.py:118",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.CanonicalIndex.resolve_view",
+      "to": "kgspin_loom.storage.views.CanonicalIndex._uncollapsed_view",
+      "site": "src/kgspin_loom/storage/views.py:110",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    },
+    {
+      "from": "kgspin_loom.storage.views.canonical_of",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "site": "src/kgspin_loom/storage/views.py:44",
+      "resolution": "static",
+      "kind": "call",
+      "count": 1
+    }
+  ]
+}

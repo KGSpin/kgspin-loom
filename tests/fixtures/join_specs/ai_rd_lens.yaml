@@ -1,0 +1,41 @@
+# AI R&D lens — a real, domain-specific join-spec authored by a lens author.
+#
+# This fixture carries domain vocabulary ("ai", "develops", "trained_on",
+# "DATASET") DELIBERATELY: domain knowledge lives in the lens (data), never in
+# loom's engine core. The compiler/adapter consume this without any hard-coded
+# industry strings of their own — that separation is the whole point of the
+# join-spec design, and is enforced by tests/test_domain_agnostic_audit.py.
+#
+# Lens shape: companies in the AI domain → the AI systems they develop →
+# the datasets those systems were trained on.
+join_spec_version: "1.0"
+name: ai-rd-lens
+seed_retrieval:
+  entity_type: COMPANY
+  predicate:
+    op: and
+    operands:
+      - op: compare
+        field: domain
+        operator: eq
+        value: ai
+      - op: match
+        field: canonical_surface
+        mode: glob
+        pattern: "*"
+  limit: 100
+structural_join:
+  paths:
+    - name: develops_trained_on
+      hops:
+        - edge_type: builds
+          direction: outbound
+        - edge_type: trained_on
+          direction: outbound
+      target_guard:
+        op: compare
+        field: entity_type
+        operator: eq
+        value: DATASET
+  guards:
+    max_results: 500

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kgspin-loom"
+version = "0.1.0"
+description = "Loom: joins per-document knowledge graphs into a federated graph by shared canonical entities. Deterministic; the join path makes no model calls and owns no database."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
+requires-python = ">=3.11"
+dependencies = [
+    # The shared data contracts (GraphStore protocol, join spec, provenance, hashing).
+    # Not on PyPI: install it from source first (see README).
+    "kgspin-interface>=0.45",
+    # Imported at module level by stitch/plural.py and snapping/type_policy.py.
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+# Every intended way to run loom, one command per job, variants as subcommands;
+# each command's help says its job, what it reads and what it writes.
+# docs/ENTRY-POINTS.md is generated from these + kgspin_loom.sdk
+# (`kgspin-loom-entry-points build`; tests/test_entry_points_sdk.py fails when stale).
+kgspin-loom-graph = "kgspin_loom.cli.graph:main"
+kgspin-loom-entry-points = "kgspin_loom.cli.entry_points:main"
+
+[project.optional-dependencies]
+# Hybrid retrieval embeddings + the legacy in-memory BM25 parity baseline.
+# Kept optional so unit tests (which inject a fake embedder) need neither.
+retrieval = [
+    "sentence-transformers>=2.2",
+    "rank-bm25>=0.2.2",
+    "numpy>=1.24",
+]
+test = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+# Unused-symbol rules, so dead code is caught systematically rather than by
+# manual line-level review.
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# F401 unused import, F811 redefinition, F841 unused local variable.
+select = ["F401", "F811", "F841"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "live_db: test requires a live graph store (always skipped here; deselect with -m 'not live_db')",
+]

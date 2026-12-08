@@ -1,0 +1,101 @@
+{
+  "note": "DISJOINT synthetic master data for the snapping tests — fully INVENTED entities (tickers, CIKs, NCTs, names) with NO overlap with any real registry (SEC EDGAR, ClinicalTrials.gov, private-company lists). Validating snapping on data disjoint from production is the point: green here proves the LOGIC, not memorized real keys. Generic attribute values ('analytics', 'platform', 'COMPLETED', a SIC description) are deliberately seeded into multiple masters' search_terms so they ARE retrieved as candidates and must be ACTIVELY rejected (canonical_id=null), not merely never seen.",
+  "masters": [
+    {
+      "canonical_id": "company_master:0009990001",
+      "master_type": "company_master",
+      "canonical_surface": "Zephyr Dynamics Inc.",
+      "exact_keys": [["ZPHR", "ticker"], ["0009990001", "cik"], ["Zephyr Dynamics Inc.", "name"]],
+      "soft_terms": [],
+      "search_terms": ["ZPHR", "Zephyr Dynamics Inc.", "0009990001", "Pharmaceutical Preparations", "2834", "Nasdaq"],
+      "variant": {
+        "cik": "0009990001", "ticker": "ZPHR", "tickers": ["ZPHR"],
+        "name": "Zephyr Dynamics Inc.", "sic": "2834",
+        "sic_description": "Pharmaceutical Preparations", "sic_class": "pharma",
+        "exchanges": ["Nasdaq"]
+      }
+    },
+    {
+      "canonical_id": "company_master:0009990002",
+      "master_type": "company_master",
+      "canonical_surface": "Helios Therapeutics Inc.",
+      "exact_keys": [["HLTX", "ticker"], ["0009990002", "cik"], ["Helios Therapeutics Inc.", "name"]],
+      "soft_terms": [],
+      "search_terms": ["HLTX", "Helios Therapeutics Inc.", "0009990002", "Pharmaceutical Preparations", "2834", "NYSE"],
+      "variant": {
+        "cik": "0009990002", "ticker": "HLTX", "tickers": ["HLTX"],
+        "name": "Helios Therapeutics Inc.", "sic": "2834",
+        "sic_description": "Pharmaceutical Preparations", "sic_class": "pharma",
+        "exchanges": ["NYSE"]
+      }
+    },
+    {
+      "canonical_id": "clinical_master:NCT09990001",
+      "master_type": "clinical_master",
+      "canonical_surface": "A Phase 2 Study of Zephyrmab in Advanced Melanoma",
+      "exact_keys": [["NCT09990001", "nct"], ["A Phase 2 Study of Zephyrmab in Advanced Melanoma", "name"]],
+      "soft_terms": ["Zephyr Dynamics Inc."],
+      "search_terms": ["NCT09990001", "A Phase 2 Study of Zephyrmab in Advanced Melanoma", "Zephyr Dynamics Inc.", "PHASE2", "COMPLETED", "Melanoma"],
+      "variant": {
+        "nct_id": "NCT09990001",
+        "title": "A Phase 2 Study of Zephyrmab in Advanced Melanoma",
+        "sponsor": "Zephyr Dynamics Inc.", "phase": "PHASE2",
+        "status": "COMPLETED", "conditions": ["Melanoma"]
+      }
+    },
+    {
+      "canonical_id": "clinical_master:NCT09990002",
+      "master_type": "clinical_master",
+      "canonical_surface": "A Study of Heliomab in Recurrent Glioma",
+      "exact_keys": [["NCT09990002", "nct"], ["A Study of Heliomab in Recurrent Glioma", "name"]],
+      "soft_terms": ["Helios Therapeutics Inc."],
+      "search_terms": ["NCT09990002", "A Study of Heliomab in Recurrent Glioma", "Helios Therapeutics Inc.", "PHASE1", "COMPLETED", "Glioma"],
+      "variant": {
+        "nct_id": "NCT09990002",
+        "title": "A Study of Heliomab in Recurrent Glioma",
+        "sponsor": "Helios Therapeutics Inc.", "phase": "PHASE1",
+        "status": "COMPLETED", "conditions": ["Glioma"]
+      }
+    },
+    {
+      "canonical_id": "unicorn_master:COMPANY|nimbus compute",
+      "master_type": "unicorn_master",
+      "canonical_surface": "Nimbus Compute",
+      "exact_keys": [["Nimbus Compute", "name"]],
+      "soft_terms": ["nimbus", "nimbus compute inc"],
+      "search_terms": ["Nimbus Compute", "nimbus", "nimbus compute inc", "AI Infrastructure", "analytics", "platform", "cloud"],
+      "variant": {
+        "name": "Nimbus Compute", "identifier": "nimbus compute inc",
+        "industry": "AI Infrastructure", "aliases": ["nimbus", "nimbus compute inc"],
+        "corroboration_status": "uncorroborated"
+      }
+    },
+    {
+      "canonical_id": "unicorn_master:COMPANY|vertex analytics",
+      "master_type": "unicorn_master",
+      "canonical_surface": "Vertex Analytics",
+      "exact_keys": [["Vertex Analytics", "name"]],
+      "soft_terms": ["vertex analytics co"],
+      "search_terms": ["Vertex Analytics", "vertex analytics co", "Analytics", "platform", "data"],
+      "variant": {
+        "name": "Vertex Analytics", "identifier": "vertex analytics co",
+        "industry": "Analytics", "aliases": ["vertex analytics co"],
+        "corroboration_status": "uncorroborated"
+      }
+    }
+  ],
+  "surfaces": [
+    {"surface": "ZPHR", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "snap", "expect_canonical_id": "company_master:0009990001", "expect_method": "exact:ticker", "case": "strict ticker → company master"},
+    {"surface": "zphr", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "snap", "expect_canonical_id": "company_master:0009990001", "expect_method": "exact:ticker", "case": "normalized (lowercased) ticker still resolves"},
+    {"surface": "Zephyr Dynamics, Inc.", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "snap", "expect_canonical_id": "company_master:0009990001", "expect_method": "exact:name", "case": "legal-suffix + punctuation noise normalizes to the master name"},
+    {"surface": "NCT09990001", "surface_type": "CLINICAL_TRIAL", "corroboration_status": "uncorroborated", "expect": "snap", "expect_canonical_id": "clinical_master:NCT09990001", "expect_method": "exact:nct", "case": "strict NCT → clinical master"},
+    {"surface": "Nimbus Compute", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "snap", "expect_canonical_id": "unicorn_master:COMPANY|nimbus compute", "expect_method": "exact:name", "case": "unverified unicorn name-snap; inherits authoritative VARIANT, status STAYS unverified (non-laundering)"},
+    {"surface": "analytics", "surface_type": "COMMERCIAL_OFFERING", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC: appears as an attribute value in 2 unicorns' search_terms → SEEN as candidate → actively REJECTED (not an identity key). canonical_id=null."},
+    {"surface": "Analytics", "surface_type": "COMMERCIAL_OFFERING", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC (the demo's capitalized example): the system saw the candidate and rejected the false bridge"},
+    {"surface": "platform", "surface_type": "COMMERCIAL_OFFERING", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC: shared attribute across masters → no identity key → null"},
+    {"surface": "Pharmaceutical Preparations", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC SIC description shared by 2 companies → ambiguous, no false bridge"},
+    {"surface": "COMPLETED", "surface_type": "CLINICAL_TRIAL", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC trial status shared by 2 trials → no identity key → null"},
+    {"surface": "AI/ML", "surface_type": "COMMERCIAL_OFFERING", "corroboration_status": "uncorroborated", "expect": "reject", "case": "GENERIC: no master record at all → zero candidates → structurally cannot snap"},
+    {"surface": "Zephyr Dynmaics", "surface_type": "COMPANY", "corroboration_status": "uncorroborated", "expect": "reject", "case": "typo (Levenshtein 2 from the master name): EXACT default REJECTS (conservative); opt-in FUZZY would propose it"}
+  ]
+}

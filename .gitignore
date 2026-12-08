@@ -1,0 +1,65 @@
+# macOS / Windows / Linux
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*~
+.fuse_hidden*
+.nfs*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+# Root-anchored: ignores the top-level setuptools build/ directory only, not the
+# src/kgspin_loom/build/ source package.
+/build/
+dist/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.hypothesis/
+.venv/
+venv/
+env/
+
+# Database / data dumps
+*.sqlite
+*.sqlite3
+*.db
+
+# Scratch
+tmp/
+temp/
+.tmp/

@@ -1,0 +1,29 @@
+kgspin-loom
+Copyright 2026 Pireno, LLC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product downloads the third-party material listed below. Each item keeps
+its own licence; that licence, not the Apache License, governs the item.
+
+
+1. Data files included in this repository
+=========================================
+
+None. The test fixtures under tests/fixtures/ are synthetic or hand-written;
+the company names and identifiers used as sample values are public facts.
+
+
+2. Models downloaded at run time (not included in this repository)
+==================================================================
+
+Only when the optional `retrieval` extra is installed and the default embedder
+is used, the software downloads the model weights below from a third-party
+endpoint the first time they are used. They are not part of this repository
+and are not covered by the Apache License.
+
+sentence-transformers/all-MiniLM-L6-v2
+  Source:   https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+  Revision: not pinned (latest at download time)
+  Licence:  Apache-2.0
+  Used for: sentence embeddings for hybrid retrieval

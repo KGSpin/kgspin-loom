@@ -1,0 +1,22 @@
+{
+  "_comment": [
+    "Caller-injected retrieval-benchmark query set for an example deployment.",
+    "loom's retrieval/benchmark.py ships an EMPTY default and names no domain.",
+    "These probes belong to an example two-lens corpus — they are deployment",
+    "config, not loom code.",
+    "'lexical' = the query shares a token with the gold label (both BM25 engines",
+    "should agree -> the parity proof). 'semantic' = it does not (the vector leg",
+    "can lift recall). Loom does not interpret 'kind'; it is carried through."
+  ],
+  "queries": [
+    {"query": "covid", "gold": ["covid"], "kind": "lexical"},
+    {"query": "paxlovid", "gold": ["paxlovid"], "kind": "lexical"},
+    {"query": "pfizer", "gold": ["pfizer"], "kind": "lexical"},
+    {"query": "diabetes", "gold": ["diabetes"], "kind": "lexical"},
+    {"query": "vaccine", "gold": ["vaccine", "comirnaty"], "kind": "lexical"},
+    {"query": "hypertension", "gold": ["hypertension", "blood pressure"], "kind": "lexical"},
+    {"query": "coronavirus pandemic respiratory", "gold": ["covid"], "kind": "semantic"},
+    {"query": "tumor oncology malignancy", "gold": ["carcinoma", "sarcoma", "cancer", "tumor"], "kind": "semantic"},
+    {"query": "heart cardiac arrhythmia", "gold": ["atrial", "cardiovascular", "cardiac"], "kind": "semantic"}
+  ]
+}

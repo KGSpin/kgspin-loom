@@ -1,0 +1,2846 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 44,
+  "dead_class_legend": {
+    "STRUCTURAL_DEAD": "no read-site reachable from any pipeline entry",
+    "REACHABLE": "read on the live path of all resolved pipeline entries",
+    "PIPELINE_GATED": "read on some entries' live paths, not others"
+  },
+  "reachability": [
+    {
+      "field": "admits",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "all_suffixes",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.normalize.normalize_for_match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.normalize.normalize_for_match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.normalize.normalize_for_match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "cannot_link_distinct_masters",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "cca_threshold",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "clamp_k",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+            "kgspin_loom.engine.expansion.ExpansionEngine.start"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "clamp_n",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 3,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+            "kgspin_loom.engine.expansion.ExpansionEngine.start"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "class_names_for",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "compatible",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "default_hops",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "serialize_world"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.build.world_graph.serialize_world"
+          ]
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "df_band_max",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "df_band_min",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "enable_fuzzy",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "exact_normalized_confidence",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "exact_strict_confidence",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "fingerprint",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.policy_fingerprint"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "frequency_guard_types",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "stitch_two_hop"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+            "kgspin_loom.stitch.naive_join.JoinGuard.build"
+          ]
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.naive_join.JoinGuard.block_reason"
+          ]
+        }
+      }
+    },
+    {
+      "field": "frequency_k",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "stitch_two_hop"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+            "kgspin_loom.stitch.naive_join.JoinGuard.build"
+          ]
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.naive_join.JoinGuard.block_reason"
+          ]
+        }
+      }
+    },
+    {
+      "field": "fuzzy_max_candidate_collision",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "fuzzy_max_confidence",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "fuzzy_max_levenshtein",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "fuzzy_min_jaro_winkler",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "fuzzy_min_surface_len",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "get",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "serialize_world"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.build.world_graph.serialize_world"
+          ]
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "hub_cap",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "in_a_class",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "is_identity",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "key_type_precedence",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "master_types_for",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "max_candidates_per_level",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.expansion.ExpansionEngine.expand_level"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "max_frontier",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "consumed-no-clear-sink"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.limits.CircuitBreaker.check"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "max_n",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.expansion.ExpansionEngine.expand"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "max_nodes",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "serialize_world"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.build.world_graph.serialize_world"
+          ]
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "max_source_graphs",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "consumed-no-clear-sink"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.limits.CircuitBreaker.check"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "memory_breaker_bytes",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.config.GoGConfig.from_env",
+            "kgspin_loom.engine.limits.CircuitBreaker.check"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "min_surface_len",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.matchers.exact.ExactMatcher.match"
+          ]
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "nonmaster_cluster_tripwire",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "nonmaster_decline_over",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.cluster_view_by_policy"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "provenance_allowlist",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.naive_join.JoinGuard.build"
+          ]
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "ris_threshold",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": true,
+          "outputs": [
+            "entities"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.merge_policy.signal_kinds_for"
+          ]
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "safe_suffixes",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.snapping.normalize.normalize_for_match_strict"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "shared_class_name",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "entities",
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "sources",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "top_k",
+      "dead_class": "STRUCTURAL_DEAD",
+      "reachable_in_pipelines": [],
+      "n_read_sites": 1,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": false,
+          "outputs": []
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    },
+    {
+      "field": "validate",
+      "dead_class": "PIPELINE_GATED",
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "n_read_sites": 2,
+      "per_pipeline": {
+        "assemble_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_graph_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_rows": {
+          "reachable": false,
+          "outputs": []
+        },
+        "assembly_from_store": {
+          "reachable": false,
+          "outputs": []
+        },
+        "build_world_graph": {
+          "reachable": true,
+          "outputs": [
+            "relationships"
+          ],
+          "live_sites": [
+            "kgspin_loom.engine.config.GoGConfig.from_env"
+          ]
+        },
+        "cluster_view_by_policy": {
+          "reachable": false,
+          "outputs": []
+        },
+        "corroborate_node": {
+          "reachable": false,
+          "outputs": []
+        },
+        "resolve_view": {
+          "reachable": false,
+          "outputs": []
+        },
+        "serialize_world": {
+          "reachable": false,
+          "outputs": []
+        },
+        "snap_propose": {
+          "reachable": false,
+          "outputs": []
+        },
+        "stitch_two_hop": {
+          "reachable": false,
+          "outputs": []
+        }
+      }
+    }
+  ]
+}

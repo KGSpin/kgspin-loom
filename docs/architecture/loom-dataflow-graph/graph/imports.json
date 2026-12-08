@@ -1,0 +1,3626 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 602,
+  "edges": [
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.builder.BuilderDeps",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.builder.check_membership",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.caps.resolve_caps",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.CanonicalizationReport",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.MergeRecord",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.build_pairs_from_groups",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.entity_resolution.pairwise_merge_precision",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.scorer.SCORER_SIGNAL_WEIGHTS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.scorer.investigation_candidates",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.scorer.score_edge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.VERIFIED_CLASSES",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.assemble_world",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.serialize_world",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.source_from_collapsed_triples",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build",
+      "to": "kgspin_loom.build.world_graph.source_from_edge_list",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.build.world_graph.PartitionSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.build.world_graph.assemble_world",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.gates.MembershipGate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.gates.MembershipSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "kgspin_loom.removed_names.unexpected_kwargs",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "re",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.builder",
+      "to": "typing.Callable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.caps",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "collections.defaultdict",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "itertools.combinations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "kgspin_loom.build.world_graph._edge_id",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "kgspin_loom.relation_direction.canonical_endpoints",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.entity_resolution",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.scorer",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.scorer",
+      "to": "kgspin_loom.build.world_graph.VERIFIED_CLASSES",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.scorer",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.scorer",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "collections.abc.Mapping",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "glob",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "hashlib",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "json",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.relation_direction.UNDIRECTED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.relation_direction.canonical_endpoints",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.relation_direction.is_undirected",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.removed_names.REMOVED_BY",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.JoinPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.StitchSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.join_statistics",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.near_misses",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "logging",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.corroboration",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.corroboration",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.corroboration",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.CompiledQuery",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SURREALDB_CAPABILITIES",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealDBAdapter",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters",
+      "to": "kgspin_loom.engine.adapters.surrealdb_adapter.SurrealPlan",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.AndPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.BackendCapabilities",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.Capability",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.ComparisonOperator",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.ComparisonPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.Hop",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.HopDirection",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.JoinPrimitive",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.JoinSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.MatchMode",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.MatchPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.NotPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.OrPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.PathDefinition",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.Predicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_interface.join_spec.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_loom.engine.compiler.CircuitBreaker",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_loom.engine.compiler.ExecutionPlan",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "kgspin_loom.engine.compiler.compile_join_spec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.adapters.surrealdb_adapter",
+      "to": "typing.Callable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.anti_bridge",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_interface.graph_store.GraphQuery",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.corroboration.Corroborator",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.anti_bridge.DeadGapError",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.holistic_scorer.DEFAULT_EXTRACTION_CONF",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.holistic_scorer.DEFAULT_SOURCE_PRIOR",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.holistic_scorer.score_entity",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.holistic_scorer.score_relationship",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.relation_direction.DIRECTION_KEY",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.relation_direction.UNDIRECTED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.relation_direction.canonical_endpoints",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.assembly",
+      "to": "kgspin_loom.relation_direction.is_undirected",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_interface.grow_live.GraphCacheKey",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_loom.engine.assembly.resolve_view",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_loom.engine.manifest_store.ManifestStore",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "kgspin_loom.models.manifest.WorldGraphManifest",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.cache",
+      "to": "time",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.DEFAULT_CIRCUIT_BREAKER",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionMode",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionPlan",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.PrimitiveDecision",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler",
+      "to": "kgspin_loom.engine.compiler.join_spec_compiler.compile_join_spec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "enum.StrEnum",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.BackendCapabilities",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.JoinPrimitive",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.JoinSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.PRIMITIVE_CAPABILITY",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "kgspin_interface.join_spec.required_primitives",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "sys",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.compiler.join_spec_compiler",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "collections.Counter",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.components",
+      "to": "kgspin_loom.engine.config.BridgeGapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.config",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.config",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.config",
+      "to": "logging",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.config",
+      "to": "os",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.corroboration_propagation",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.corroboration_propagation",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.corroboration_propagation",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.corroboration_propagation",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.corroboration_propagation",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.config.GoGConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.lenses.ANY_ENTITY_BRIDGE",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.lenses.BridgeRule",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.limits.CircuitBreaker",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.limits.M_BRIDGES_CONSIDERED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.limits.M_EXPANSION_STEPS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.limits.M_SOURCE_GRAPHS_STITCHED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.limits.REASON_CANDIDATE_SCAN",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.scoring.obviousness.DEFAULT_WEIGHTS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.scoring.obviousness.ScorerWeights",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.scoring.obviousness.default_scorer",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.scoring.obviousness.rank_bridge_candidates",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.engine.scoring.obviousness.score_bridge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.models.manifest.Provenance",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.models.manifest.STATUS_BOUNDED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.models.manifest.STATUS_COMPLETE",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.models.manifest.WorldGraphManifest",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "kgspin_loom.models.manifest.new_wg_id",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.expansion",
+      "to": "logging",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.corroboration.Corroborator",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.corroboration.clamp01",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.corroboration.dedupe_independent",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.corroboration.noisy_or",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.snapping.snap_chain.COMPOUND_PRODUCT",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEdge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.holistic_scorer",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.lenses",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.lenses",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "kgspin_loom.engine.config.GoGConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "logging",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "resource",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "sys",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.limits",
+      "to": "typing.Callable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "hashlib",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "kgspin_loom.models.manifest.Provenance",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "kgspin_loom.models.manifest.STATUS_BUILDING",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "kgspin_loom.models.manifest.WorldGraphManifest",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.manifest_store",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "collections.abc.Mapping",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "enum.IntEnum",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "hashlib",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.CCA_MIN_CORPORA",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.RIS_MIN_INDEPENDENT_SOURCES",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.SIGNAL_CCA",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.SIGNAL_MASTER_SNAP",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.SIGNAL_RIS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.corpus_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.snapping.port_candidates.ALIAS_KIND_TO_KEY_TYPE",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.merge_policy",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.BridgeCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.MIN_BASELINE_PAIRS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.ScorerBaselineReport",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.ScorerWeights",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.default_scorer",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.pairwise_discovery_accuracy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.random_baseline_accuracy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.rank_bridge_candidates",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.score_bridge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring",
+      "to": "kgspin_loom.engine.scoring.obviousness.scorer_baseline_report",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring.obviousness",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring.obviousness",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.scoring.obviousness",
+      "to": "random",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_interface.graph_store.GraphQuery",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.assembly.AssemblyIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.assembly.resolve_view",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.cache.materialize_snapshot",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.config.GoGConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.expansion.ExpansionEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.expansion.LevelResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.lenses.ANY_ENTITY_BRIDGE",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.engine.lenses.BridgeRule",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.models.manifest.Provenance",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.models.manifest.STATUS_BOUNDED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.models.manifest.STATUS_COMPLETE",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.models.manifest.WorldGraphManifest",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "logging",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.engine.service",
+      "to": "typing.Iterator",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies",
+      "to": "kgspin_loom.join_strategies.no_op_parity.NoOpJoinParams",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies",
+      "to": "kgspin_loom.join_strategies.no_op_parity.ParityResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies",
+      "to": "kgspin_loom.join_strategies.no_op_parity.join_params_from_spec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies",
+      "to": "kgspin_loom.join_strategies.no_op_parity.legacy_no_op_join_spec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies",
+      "to": "kgspin_loom.join_strategies.no_op_parity.run_no_op_parity",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.ComparisonOperator",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.ComparisonPredicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.Guards",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.Hop",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.HopDirection",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.JoinSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.PathDefinition",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.SeedRetrieval",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_interface.join_spec.StructuralJoin",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.engine.adapters.SurrealDBAdapter",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.engine.compiler.ExecutionPlan",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.removed_names.no_such_field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.stitch.StitchSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.stitch.StitchedPath",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "kgspin_loom.stitch.stitch_two_hop",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.join_strategies.no_op_parity",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.contract",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.contract",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.stitch_provenance",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.stitch_provenance",
+      "to": "kgspin_interface.hashing.sha256_hex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.stitch_provenance",
+      "to": "kgspin_interface.join_spec.JoinSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.stitch_provenance",
+      "to": "kgspin_loom.relation_direction.DIRECTION_RULE_VERSION",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.provenance.stitch_provenance",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.AUDIT_PROTOCOL",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.PrecisionReadout",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.blast_radius",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.precision_from_audit",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.recall_readout",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.sample_for_audit",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.stratified_precision",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.MasterRowSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.SurrealCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.load_fixture_masters",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.master_candidate_from_row",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.most_frequent_surfaces",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.candidates.unicorn_candidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.io.LiveGraphWriteBlocked",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.io.ReadOnlyGuardClient",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.io.ShadowWriter",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.io.dry_run",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.matchers.ExactMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.matchers.FuzzyMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.matchers.calibrate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.matchers.jaro_winkler",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.matchers.levenshtein",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.models.AuditResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.models.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.models.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.InheritedEdge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.InheritedEdgeSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.OriginBridgedView",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.OriginGraphIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.OriginMaster",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.OriginSnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.origin.OriginSnapper",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.port_candidates.PortCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.port_candidates.index_masters",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.readtime.ReadTimeSnapper",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.search.SearchResults",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.search.sectioned_search",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEdge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.snap_chain.capped_below_floor",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.AUTHORITATIVE_METHODS",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.TrustedField",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.default_trust_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping",
+      "to": "kgspin_loom.snapping.trust.render_inherited_fields",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "math",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.audit",
+      "to": "random",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.snapping.trust.TrustedField",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.bridged_view",
+      "to": "kgspin_loom.snapping.trust.render_inherited_fields",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "collections.abc.Mapping",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "collections.abc.Sequence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "json",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.candidates",
+      "to": "typing.Protocol",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.config",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.config",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.candidates.CandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.engine",
+      "to": "kgspin_loom.snapping.models.resolution.no_snap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io",
+      "to": "kgspin_loom.snapping.io.shadow_writer.LiveGraphWriteBlocked",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io",
+      "to": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io",
+      "to": "kgspin_loom.snapping.io.shadow_writer.dry_run",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io.shadow_writer",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io.shadow_writer",
+      "to": "json",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io.shadow_writer",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io.shadow_writer",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.io.shadow_writer",
+      "to": "re",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.base.Matcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.base.type_compatible",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.calibrate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers",
+      "to": "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "kgspin_loom.snapping.type_policy.default_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.base",
+      "to": "typing.Protocol",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "kgspin_loom.snapping.config.snap_method_for_key_type",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.exact",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "kgspin_loom.snapping.config.SNAP_FUZZY_NAME",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.matchers.fuzzy",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models",
+      "to": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models",
+      "to": "kgspin_loom.snapping.models.resolution.no_snap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "datetime.datetime",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "enum.Enum",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.models.resolution",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "contextlib.contextmanager",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "contextvars.ContextVar",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "functools.lru_cache",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "json",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "os",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.normalize",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.relation_direction.UNDIRECTED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.relation_direction.canonical_endpoints",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.relation_direction.is_undirected",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.COMPOUND_PRODUCT",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.DEFAULT_CONFIDENCE_FLOOR",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.DEFAULT_PER_HOP_DECAY",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.SnapChain",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEdge",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.snap_chain.capped_below_floor",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.trust.FACT",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.trust.TrustedField",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.trust.UNVERIFIED",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.origin",
+      "to": "kgspin_loom.snapping.trust.authority_of",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.port_candidates",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.port_candidates",
+      "to": "kgspin_interface.graph_store.GraphQuery",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.port_candidates",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.port_candidates",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.port_candidates",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.audit.blast_radius",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.models.resolution.Resolution",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.normalize.NormalizationPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.port_candidates.PortCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.readtime",
+      "to": "kgspin_loom.snapping.trust.TrustPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.search",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.search",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.search",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.search",
+      "to": "kgspin_interface.graph_store.GraphQuery",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.snap_chain",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.snap_chain",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.snap_chain",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.trust",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.trust",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.trust",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.trust",
+      "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.trust",
+      "to": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "functools.lru_cache",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "os",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.snapping.type_policy",
+      "to": "yaml",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.JoinGuard",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.JoinPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.JoinStatistics",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.NearMiss",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.NodeIndex",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.StitchSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.StitchedPath",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.join_statistics",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.key_normalize",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.near_misses",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.normalize_surface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch",
+      "to": "kgspin_loom.stitch.naive_join.surface_graph_frequency",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.snapping.type_policy.default_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.AuditedSnap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.CrossTypeGateResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.GateVerdict",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.build_dual_corpus_worklist",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.evaluate_gate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.gold_density_readout",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.audit.normalization_artifact_scan",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.bridge.apply_snaps",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.bridge.bridge_key",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.bridge.revert_snaps",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineage",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineageLog",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.lineage.canonical_key_for",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeRejection",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er",
+      "to": "kgspin_loom.stitch.er.snapper.PeerSurface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "enum.Enum",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "kgspin_loom.snapping.audit.wilson_interval",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "kgspin_loom.snapping.normalize.normalize_surface",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.audit",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.bridge",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.bridge",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.bridge",
+      "to": "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.bridge",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "datetime.datetime",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "datetime.timezone",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.lineage",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.config.SnapConfig",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.snapping.type_policy.default_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "kgspin_loom.stitch.er.lineage.MergeLineage",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.er.snapper",
+      "to": "typing.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "collections.abc.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "collections.abc.Mapping",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "collections.abc.Sequence",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.relation_direction.is_undirected",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.removed_names.REMOVED_BY",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.removed_names.no_such_field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.removed_names.unexpected_kwargs",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.stitch.plural.default_plural_exceptions",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "kgspin_loom.stitch.plural.strip_trailing_plural",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "re",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.naive_join",
+      "to": "typing.Any",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.plural",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.plural",
+      "to": "functools.lru_cache",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.plural",
+      "to": "os",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.plural",
+      "to": "pathlib.Path",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.plural",
+      "to": "yaml",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.repository",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.repository",
+      "to": "kgspin_loom.build.world_graph.PartitionSpec",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.repository",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.repository",
+      "to": "kgspin_loom.stitch.naive_join.Graph",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.stitch.repository",
+      "to": "re",
+      "kind": "import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.storage.views",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.storage.views",
+      "to": "dataclasses.dataclass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.storage.views",
+      "to": "dataclasses.field",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.storage.views",
+      "to": "kgspin_loom.engine.assembly.bridge_key",
+      "kind": "from_import",
+      "alias": null
+    }
+  ]
+}

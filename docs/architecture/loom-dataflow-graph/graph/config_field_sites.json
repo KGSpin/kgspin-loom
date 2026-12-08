@@ -1,0 +1,501 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 63,
+  "distinct_fields": [
+    "admits",
+    "all_suffixes",
+    "cannot_link_distinct_masters",
+    "cca_threshold",
+    "clamp_k",
+    "clamp_n",
+    "class_names_for",
+    "compatible",
+    "default_hops",
+    "df_band_max",
+    "df_band_min",
+    "enable_fuzzy",
+    "exact_normalized_confidence",
+    "exact_strict_confidence",
+    "fingerprint",
+    "frequency_guard_types",
+    "frequency_k",
+    "fuzzy_max_candidate_collision",
+    "fuzzy_max_confidence",
+    "fuzzy_max_levenshtein",
+    "fuzzy_min_jaro_winkler",
+    "fuzzy_min_surface_len",
+    "get",
+    "hub_cap",
+    "in_a_class",
+    "is_identity",
+    "key_type_precedence",
+    "master_types_for",
+    "max_candidates_per_level",
+    "max_frontier",
+    "max_n",
+    "max_nodes",
+    "max_source_graphs",
+    "memory_breaker_bytes",
+    "min_surface_len",
+    "nonmaster_cluster_tripwire",
+    "nonmaster_decline_over",
+    "provenance_allowlist",
+    "ris_threshold",
+    "safe_suffixes",
+    "shared_class_name",
+    "sources",
+    "top_k",
+    "validate"
+  ],
+  "sites": [
+    {
+      "field": "admits",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:389",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "admits",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:399",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "all_suffixes",
+      "node": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "site": "src/kgspin_loom/snapping/normalize.py:155",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "cannot_link_distinct_masters",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:386",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "cca_threshold",
+      "node": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "site": "src/kgspin_loom/engine/merge_policy.py:261",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "clamp_k",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "site": "src/kgspin_loom/engine/expansion.py:184",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "clamp_k",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "site": "src/kgspin_loom/engine/expansion.py:151",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "clamp_n",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "site": "src/kgspin_loom/engine/expansion.py:336",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "clamp_n",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "site": "src/kgspin_loom/engine/expansion.py:150",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "clamp_n",
+      "node": "kgspin_loom.engine.service.iter_expansion_frames",
+      "site": "src/kgspin_loom/engine/service.py:278",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "class_names_for",
+      "node": "kgspin_loom.stitch.er.audit.count_cross_type_opportunities",
+      "site": "src/kgspin_loom/stitch/er/audit.py:199",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "class_names_for",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:280",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "compatible",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:241",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "default_hops",
+      "node": "kgspin_loom.build.world_graph.serialize_world",
+      "site": "src/kgspin_loom/build/world_graph.py:834",
+      "via": "get",
+      "receiver": "caps"
+    },
+    {
+      "field": "df_band_max",
+      "node": "kgspin_loom.engine.components._boundary_score",
+      "site": "src/kgspin_loom/engine/components.py:160",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "df_band_min",
+      "node": "kgspin_loom.engine.components._boundary_score",
+      "site": "src/kgspin_loom/engine/components.py:160",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "enable_fuzzy",
+      "node": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+      "site": "src/kgspin_loom/snapping/engine.py:39",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "exact_normalized_confidence",
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:80",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "exact_strict_confidence",
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:75",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "fingerprint",
+      "node": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "site": "src/kgspin_loom/engine/merge_policy.py:239",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "frequency_guard_types",
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+      "site": "src/kgspin_loom/stitch/naive_join.py:407",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "frequency_guard_types",
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "site": "src/kgspin_loom/stitch/naive_join.py:383",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "frequency_k",
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+      "site": "src/kgspin_loom/stitch/naive_join.py:412",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "frequency_k",
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "site": "src/kgspin_loom/stitch/naive_join.py:386",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "fuzzy_max_candidate_collision",
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:131",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "fuzzy_max_confidence",
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:135",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "fuzzy_max_levenshtein",
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:120",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "fuzzy_min_jaro_winkler",
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:120",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "fuzzy_min_surface_len",
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/fuzzy.py:107",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "get",
+      "node": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "site": "src/kgspin_loom/build/world_graph.py:587",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "get",
+      "node": "kgspin_loom.build.world_graph.serialize_world",
+      "site": "src/kgspin_loom/build/world_graph.py:831",
+      "via": "attribute",
+      "receiver": "caps"
+    },
+    {
+      "field": "get",
+      "node": "kgspin_loom.build.world_graph.serialize_world",
+      "site": "src/kgspin_loom/build/world_graph.py:834",
+      "via": "attribute",
+      "receiver": "caps"
+    },
+    {
+      "field": "hub_cap",
+      "node": "kgspin_loom.engine.components._non_hub_keys",
+      "site": "src/kgspin_loom/engine/components.py:166",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "in_a_class",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:179",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "in_a_class",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:244",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "is_identity",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:363",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "key_type_precedence",
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:123",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "master_types_for",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:144",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "max_candidates_per_level",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "site": "src/kgspin_loom/engine/expansion.py:215",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "max_frontier",
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/limits.py:130",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "max_frontier",
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/limits.py:133",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "max_n",
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "site": "src/kgspin_loom/engine/expansion.py:338",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "max_n",
+      "node": "kgspin_loom.engine.service.iter_expansion_frames",
+      "site": "src/kgspin_loom/engine/service.py:281",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "max_nodes",
+      "node": "kgspin_loom.build.world_graph.serialize_world",
+      "site": "src/kgspin_loom/build/world_graph.py:831",
+      "via": "get",
+      "receiver": "caps"
+    },
+    {
+      "field": "max_source_graphs",
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/limits.py:136",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "max_source_graphs",
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/limits.py:140",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "memory_breaker_bytes",
+      "node": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "site": "src/kgspin_loom/engine/config.py:154",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "memory_breaker_bytes",
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "site": "src/kgspin_loom/engine/limits.py:143",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "min_surface_len",
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "site": "src/kgspin_loom/snapping/matchers/exact.py:49",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "nonmaster_cluster_tripwire",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:412",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "nonmaster_decline_over",
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "site": "src/kgspin_loom/engine/merge_policy.py:411",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "provenance_allowlist",
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "site": "src/kgspin_loom/stitch/naive_join.py:363",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "ris_threshold",
+      "node": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "site": "src/kgspin_loom/engine/merge_policy.py:259",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "safe_suffixes",
+      "node": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "site": "src/kgspin_loom/snapping/normalize.py:169",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "shared_class_name",
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "site": "src/kgspin_loom/stitch/er/snapper.py:279",
+      "via": "attribute",
+      "receiver": "policy"
+    },
+    {
+      "field": "sources",
+      "node": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "site": "src/kgspin_loom/build/world_graph.py:587",
+      "via": "get",
+      "receiver": "cfg"
+    },
+    {
+      "field": "top_k",
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "site": "src/kgspin_loom/engine/components.py:261",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "top_k",
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "site": "src/kgspin_loom/engine/components.py:266",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "top_k",
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "site": "src/kgspin_loom/engine/components.py:284",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "top_k",
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "site": "src/kgspin_loom/engine/components.py:298",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "top_k",
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "site": "src/kgspin_loom/engine/components.py:320",
+      "via": "attribute",
+      "receiver": "config"
+    },
+    {
+      "field": "validate",
+      "node": "kgspin_loom.engine.config.BridgeGapConfig.from_env",
+      "site": "src/kgspin_loom/engine/config.py:226",
+      "via": "attribute",
+      "receiver": "cfg"
+    },
+    {
+      "field": "validate",
+      "node": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "site": "src/kgspin_loom/engine/config.py:153",
+      "via": "attribute",
+      "receiver": "cfg"
+    }
+  ]
+}

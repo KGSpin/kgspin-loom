@@ -1,0 +1,2324 @@
+{
+  "_meta": {
+    "task": "reconcile \u2014 dynamically-confirmed per-seam subgraphs (loom)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/reconcile.py",
+    "note": "Static skeleton over-approximates (short-name/dynamic candidate edges); these are the runtime-confirmed sets over the loom seams."
+  },
+  "seams": {
+    "resolve_view_union": {
+      "dynamically_confirmed_nodes": 141,
+      "dynamically_confirmed_edges": 107,
+      "dead_static_edges_sample": [
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.lenses.BridgeRule.admits",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._find",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._is_master_node",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._surface_plural_folded",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.signal_kinds_for"
+      ],
+      "dead_static_edge_count": 8,
+      "dynamic_only_edges_sample": [
+        "kgspin_loom.corroboration.<module> -> kgspin_loom.corroboration.Corroborator",
+        "kgspin_loom.engine.assembly.<module> -> kgspin_loom.engine.assembly.AssemblyIndex",
+        "kgspin_loom.engine.assembly.<module> -> kgspin_loom.engine.assembly.SourceGraph",
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_rows -> kgspin_loom.engine.assembly.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.corroboration.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<genexpr>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<lambda>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._edge_score",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+        "kgspin_loom.engine.corroboration_propagation.<module> -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration",
+        "kgspin_loom.engine.corroboration_propagation.corroborate_node -> kgspin_loom.engine.corroboration_propagation.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.<module> -> kgspin_loom.engine.holistic_scorer.CalibrationMap",
+        "kgspin_loom.engine.holistic_scorer.<module> -> kgspin_loom.engine.holistic_scorer.Score",
+        "kgspin_loom.engine.holistic_scorer.<module> -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.merge_policy.<module> -> kgspin_loom.engine.merge_policy.MergePolicy",
+        "kgspin_loom.engine.merge_policy.<module> -> kgspin_loom.engine.merge_policy.MergeTier",
+        "kgspin_loom.engine.merge_policy.<module> -> kgspin_loom.engine.merge_policy.__create_fn__.__init__",
+        "kgspin_loom.engine.merge_policy.<module> -> kgspin_loom.engine.merge_policy._empty_tier_signals",
+        "kgspin_loom.engine.merge_policy.__create_fn__.__init__ -> kgspin_loom.engine.merge_policy.MergePolicy.<lambda>",
+        "kgspin_loom.snapping.audit.<module> -> kgspin_loom.snapping.audit.PrecisionReadout",
+        "kgspin_loom.snapping.bridged_view.<module> -> kgspin_loom.snapping.bridged_view.BridgedEntityView",
+        "kgspin_loom.snapping.candidates.<module> -> kgspin_loom.snapping.candidates.CandidateProvider"
+      ],
+      "dynamic_only_edge_count": 73,
+      "resolved_dynamic_seams_sample": [
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply"
+      ],
+      "resolved_dynamic_seam_count": 2,
+      "per_scenario": {
+        "pharma": {
+          "metrics": {
+            "source_graphs": 2,
+            "bridge_keys": 3,
+            "node_count": 3,
+            "edge_count": 2,
+            "dedup_count": 1,
+            "stitched_count": 1,
+            "corroborated_count": 2,
+            "shared_nodes": 1,
+            "nodes_corr_or_auth": 2,
+            "max_edge_evidence_count": 1
+          },
+          "seam_probes": [
+            "bridge_key",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "membership.from_rows",
+            "promote_corroboration",
+            "resolve_view"
+          ],
+          "fired_nodes": 141,
+          "fired_edges": 105,
+          "wall_s": 0.779,
+          "error": null
+        },
+        "tech": {
+          "metrics": {
+            "source_graphs": 2,
+            "bridge_keys": 3,
+            "node_count": 3,
+            "edge_count": 2,
+            "dedup_count": 1,
+            "stitched_count": 1,
+            "corroborated_count": 2,
+            "shared_nodes": 1,
+            "nodes_corr_or_auth": 2,
+            "max_edge_evidence_count": 2
+          },
+          "seam_probes": [
+            "bridge_key",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "membership.from_rows",
+            "promote_corroboration",
+            "resolve_view"
+          ],
+          "fired_nodes": 30,
+          "fired_edges": 44,
+          "wall_s": 0.001,
+          "error": null
+        }
+      }
+    },
+    "from_graph_view": {
+      "dynamically_confirmed_nodes": 31,
+      "dynamically_confirmed_edges": 43,
+      "dead_static_edges_sample": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view -> kgspin_loom.engine.assembly.SourceGraph",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.corroboration.Corroborator",
+        "kgspin_loom.engine.corroboration_propagation.corroborate_node -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration",
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.Score",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.Score",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapEdge",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapEvidence",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.lenses.BridgeRule.admits",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._find",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._is_master_node",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._surface_plural_folded",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.signal_kinds_for"
+      ],
+      "dead_static_edge_count": 16,
+      "dynamic_only_edges_sample": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view -> kgspin_loom.engine.assembly.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.corroboration.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<genexpr>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<lambda>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._edge_score",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._endpoint",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+        "kgspin_loom.engine.assembly.resolve_view._endpoint -> kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "kgspin_loom.engine.corroboration_propagation.corroborate_node -> kgspin_loom.engine.corroboration_propagation.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__"
+      ],
+      "dynamic_only_edge_count": 12,
+      "resolved_dynamic_seams_sample": [
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply"
+      ],
+      "resolved_dynamic_seam_count": 2,
+      "per_scenario": {
+        "pharma": {
+          "metrics": {
+            "source_graphs": 2,
+            "unkeyed_relationships": 1,
+            "bridge_keys": 3,
+            "node_count": 3,
+            "edge_count": 3,
+            "dedup_count": 1,
+            "orphan_edges_rendered": 1
+          },
+          "seam_probes": [
+            "bridge_key",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "membership.from_graph_view",
+            "promote_corroboration",
+            "resolve_view"
+          ],
+          "fired_nodes": 31,
+          "fired_edges": 43,
+          "wall_s": 0.001,
+          "error": null
+        },
+        "tech": {
+          "metrics": {
+            "source_graphs": 2,
+            "unkeyed_relationships": 1,
+            "bridge_keys": 3,
+            "node_count": 3,
+            "edge_count": 3,
+            "dedup_count": 1,
+            "orphan_edges_rendered": 1
+          },
+          "seam_probes": [
+            "bridge_key",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "membership.from_graph_view",
+            "promote_corroboration",
+            "resolve_view"
+          ],
+          "fired_nodes": 31,
+          "fired_edges": 43,
+          "wall_s": 0.001,
+          "error": null
+        }
+      }
+    },
+    "stitch_two_hop": {
+      "dynamically_confirmed_nodes": 25,
+      "dynamically_confirmed_edges": 32,
+      "dead_static_edges_sample": [
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinPolicy",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.JoinStatistics",
+        "kgspin_loom.stitch.naive_join.near_misses -> kgspin_loom.stitch.naive_join.NearMiss",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.StitchedPath",
+        "kgspin_loom.stitch.plural.default_plural_exceptions -> kgspin_loom.stitch.plural._load_cached",
+        "kgspin_loom.stitch.plural.default_plural_irregulars -> kgspin_loom.stitch.plural._load_irregulars_cached"
+      ],
+      "dead_static_edge_count": 6,
+      "dynamic_only_edges_sample": [
+        "kgspin_loom.stitch.naive_join.Graph.from_dict -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.JoinGuard.block_reason -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinGuard.build.<genexpr>",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinGuard.build._earn",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build._earn -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.NodeIndex.build -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join._node_key -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence -> kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence.<genexpr>",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.NodeIndex.build",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.surface_graph_frequency -> kgspin_loom.stitch.naive_join.key_normalize"
+      ],
+      "dynamic_only_edge_count": 13,
+      "resolved_dynamic_seams_sample": [
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.Graph.node_keys",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.JoinGuard.allows"
+      ],
+      "resolved_dynamic_seam_count": 3,
+      "per_scenario": {
+        "pharma": {
+          "metrics": {
+            "stitched_paths": 1,
+            "path_sample": "pfizer inc \u2014offers\u2192 paxlovid \u2014treats\u2192 covid-19",
+            "near_misses": 0,
+            "total_merges": 1,
+            "blocked_merges": 0,
+            "generic_exclusions": 0
+          },
+          "seam_probes": [
+            "join_guard_build",
+            "near_misses",
+            "stitch_two_hop"
+          ],
+          "fired_nodes": 25,
+          "fired_edges": 32,
+          "wall_s": 0.001,
+          "error": null
+        },
+        "tech": {
+          "metrics": {
+            "stitched_paths": 1,
+            "path_sample": "nvidia \u2014offers\u2192 h100 \u2014treats\u2192 large language models",
+            "near_misses": 0,
+            "total_merges": 1,
+            "blocked_merges": 0,
+            "generic_exclusions": 0
+          },
+          "seam_probes": [
+            "join_guard_build",
+            "near_misses",
+            "stitch_two_hop"
+          ],
+          "fired_nodes": 25,
+          "fired_edges": 32,
+          "wall_s": 0.001,
+          "error": null
+        }
+      }
+    },
+    "assemble_world": {
+      "dynamically_confirmed_nodes": 60,
+      "dynamically_confirmed_edges": 70,
+      "dead_static_edges_sample": [
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.stitch.naive_join.Graph",
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.stitch.naive_join.JoinPolicy",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinPolicy",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.JoinStatistics",
+        "kgspin_loom.stitch.naive_join.near_misses -> kgspin_loom.stitch.naive_join.NearMiss",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.StitchedPath",
+        "kgspin_loom.stitch.plural.default_plural_exceptions -> kgspin_loom.stitch.plural._load_cached",
+        "kgspin_loom.stitch.plural.default_plural_irregulars -> kgspin_loom.stitch.plural._load_irregulars_cached"
+      ],
+      "dead_static_edge_count": 8,
+      "dynamic_only_edges_sample": [
+        "kgspin_loom.build.builder.<module> -> kgspin_loom.build.builder.BuilderDeps",
+        "kgspin_loom.build.entity_resolution.<module> -> kgspin_loom.build.entity_resolution.CanonicalizationReport",
+        "kgspin_loom.build.entity_resolution.<module> -> kgspin_loom.build.entity_resolution.MergeRecord",
+        "kgspin_loom.build.entity_resolution.<module> -> kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
+        "kgspin_loom.build.world_graph.<module> -> kgspin_loom.build.world_graph.PartitionSpec",
+        "kgspin_loom.build.world_graph.<module> -> kgspin_loom.build.world_graph.World",
+        "kgspin_loom.build.world_graph._bfs_bounded -> kgspin_loom.build.world_graph._bfs_bounded.<lambda>",
+        "kgspin_loom.build.world_graph._degree_order -> kgspin_loom.build.world_graph._degree_order.<lambda>",
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.build.world_graph.World.__init__",
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.build.world_graph.serialize_world -> kgspin_loom.build.world_graph.serialize_world.<lambda>",
+        "kgspin_loom.stitch.naive_join.JoinGuard.block_reason -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinGuard.build.<genexpr>",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.JoinGuard.build._earn",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build._earn -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.NodeIndex.build -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join._node_key -> kgspin_loom.stitch.naive_join.key_normalize",
+        "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence -> kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence.<genexpr>",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.NodeIndex.build",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.__create_fn__.__init__",
+        "kgspin_loom.stitch.naive_join.surface_graph_frequency -> kgspin_loom.stitch.naive_join.key_normalize"
+      ],
+      "dynamic_only_edge_count": 23,
+      "resolved_dynamic_seams_sample": [
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.build.world_graph.World.add_edge_record",
+        "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.build.world_graph.World.set_stitch_spec",
+        "kgspin_loom.build.world_graph.serialize_world -> kgspin_loom.stitch.naive_join.StitchedPath.as_wire",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.Graph.node_keys",
+        "kgspin_loom.stitch.naive_join.join_statistics -> kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+        "kgspin_loom.stitch.naive_join.stitch_two_hop -> kgspin_loom.stitch.naive_join.JoinGuard.allows"
+      ],
+      "resolved_dynamic_seam_count": 6,
+      "per_scenario": {
+        "pharma": {
+          "metrics": {
+            "world_nodes": 4,
+            "world_edges": 3,
+            "stitched_paths": 1,
+            "near_misses": 0,
+            "full_status": "full",
+            "full_served_nodes": 4,
+            "empty_status": "empty",
+            "invalid_focus_status": "empty",
+            "focused_status": "ok"
+          },
+          "seam_probes": [
+            "assemble_world",
+            "bfs_bounded",
+            "join_guard_build",
+            "near_misses",
+            "serialize_world",
+            "stitch_two_hop"
+          ],
+          "fired_nodes": 60,
+          "fired_edges": 70,
+          "wall_s": 0.009,
+          "error": null
+        },
+        "tech": {
+          "metrics": {
+            "world_nodes": 3,
+            "world_edges": 2,
+            "stitched_paths": 1,
+            "near_misses": 0,
+            "full_status": "full",
+            "full_served_nodes": 3,
+            "empty_status": "empty",
+            "invalid_focus_status": "empty",
+            "focused_status": "ok"
+          },
+          "seam_probes": [
+            "assemble_world",
+            "bfs_bounded",
+            "join_guard_build",
+            "near_misses",
+            "serialize_world",
+            "stitch_two_hop"
+          ],
+          "fired_nodes": 45,
+          "fired_edges": 64,
+          "wall_s": 0.001,
+          "error": null
+        }
+      }
+    },
+    "snap_corroborate": {
+      "dynamically_confirmed_nodes": 60,
+      "dynamically_confirmed_edges": 74,
+      "dead_static_edges_sample": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_rows -> kgspin_loom.engine.assembly.SourceGraph",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.corroboration.Corroborator",
+        "kgspin_loom.engine.corroboration_propagation.corroborate_node -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration",
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.Score",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.Score",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapEdge",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapEvidence",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.lenses.BridgeRule.admits",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._find",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._is_master_node",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy._surface_plural_folded",
+        "kgspin_loom.engine.merge_policy.cluster_view_by_policy -> kgspin_loom.engine.merge_policy.signal_kinds_for",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__ -> kgspin_loom.snapping.config.SnapConfig",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__ -> kgspin_loom.snapping.matchers.exact.ExactMatcher",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__ -> kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+        "kgspin_loom.snapping.engine.SnappingEngine._resolution -> kgspin_loom.snapping.models.resolution.Resolution",
+        "kgspin_loom.snapping.engine.SnappingEngine.propose -> kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "kgspin_loom.snapping.engine.SnappingEngine.propose -> kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__ -> kgspin_loom.snapping.config.SnapConfig",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide -> kgspin_loom.snapping.matchers.base.MatchOutcome",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match -> kgspin_loom.snapping.matchers.base.MatchOutcome",
+        "kgspin_loom.snapping.models.resolution.Resolution.__post_init__ -> kgspin_loom.snapping.models.resolution.AuditResult"
+      ],
+      "dead_static_edge_count": 30,
+      "dynamic_only_edges_sample": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_rows -> kgspin_loom.engine.assembly.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.corroboration.__create_fn__.__init__",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<genexpr>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view.<lambda>",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.assembly.resolve_view._edge_score",
+        "kgspin_loom.engine.assembly.resolve_view -> kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+        "kgspin_loom.engine.corroboration_propagation.corroborate_node -> kgspin_loom.engine.corroboration_propagation.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.__create_fn__.__init__",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain.hops",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.__create_fn__.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__ -> kgspin_loom.snapping.config.__create_fn__.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__ -> kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine._resolution -> kgspin_loom.snapping.models.resolution.__create_fn__.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.propose -> kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+        "kgspin_loom.snapping.engine.SnappingEngine.propose -> kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide -> kgspin_loom.snapping.matchers.base.__create_fn__.__init__",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match -> kgspin_loom.snapping.matchers.base.__create_fn__.__init__",
+        "kgspin_loom.snapping.models.resolution.__create_fn__.__init__ -> kgspin_loom.snapping.models.resolution.Resolution.__post_init__",
+        "kgspin_loom.snapping.models.resolution.no_snap -> kgspin_loom.snapping.models.resolution.__create_fn__.__init__",
+        "kgspin_loom.snapping.normalize._normalize -> kgspin_loom.snapping.normalize._normalize.<genexpr>",
+        "kgspin_loom.snapping.normalize.normalize_for_match -> kgspin_loom.snapping.normalize.NormalizationPolicy.all_suffixes"
+      ],
+      "dynamic_only_edge_count": 23,
+      "resolved_dynamic_seams_sample": [
+        "kgspin_loom.engine.holistic_scorer.score_entity -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+        "kgspin_loom.engine.holistic_scorer.score_relationship -> kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+        "kgspin_loom.engine.holistic_scorer.snap_chain_confidence -> kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+        "kgspin_loom.snapping.matchers.base.type_compatible -> kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible"
+      ],
+      "resolved_dynamic_seam_count": 4,
+      "per_scenario": {
+        "pharma": {
+          "metrics": {
+            "surfaces_proposed": 3,
+            "snapped": 2,
+            "no_snap": 1,
+            "snap_methods": {
+              "exact:name": 2,
+              "none": 1
+            },
+            "snapped_bridge_keys": 1,
+            "same_as_edges_rendered": 0,
+            "master_snap_corroborated_nodes": 1
+          },
+          "seam_probes": [
+            "bridge_key",
+            "candidate_gen",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "exact_match",
+            "membership.from_rows",
+            "promote_corroboration",
+            "resolve_view",
+            "snap_propose"
+          ],
+          "fired_nodes": 60,
+          "fired_edges": 72,
+          "wall_s": 0.002,
+          "error": null
+        },
+        "tech": {
+          "metrics": {
+            "surfaces_proposed": 3,
+            "snapped": 2,
+            "no_snap": 1,
+            "snap_methods": {
+              "exact:name": 2,
+              "none": 1
+            },
+            "snapped_bridge_keys": 1,
+            "same_as_edges_rendered": 0,
+            "master_snap_corroborated_nodes": 1
+          },
+          "seam_probes": [
+            "bridge_key",
+            "candidate_gen",
+            "corroborate_node",
+            "edge_corroboration_min",
+            "exact_match",
+            "membership.from_rows",
+            "promote_corroboration",
+            "resolve_view",
+            "snap_propose"
+          ],
+          "fired_nodes": 60,
+          "fired_edges": 74,
+          "wall_s": 0.002,
+          "error": null
+        }
+      }
+    }
+  },
+  "node_confirmation": {
+    "legend": {
+      "DYN_CONFIRMED": "node statically reachable from a pipeline entry AND fired in a trace \u2014 the live path is corroborated.",
+      "DYN_CONTRADICTED": "node fired but is statically UNREACHABLE from every entry \u2014 a dispatch/instantiation seam the AST could not resolve (see seam_kind).",
+      "DYN_UNOBSERVED": "node statically reachable but never fired in any trace \u2014 the seam fixtures are a SAMPLE; neither confirm nor deny."
+    },
+    "summary": {
+      "n_static_nodes": 643,
+      "static_reachable_union": 211,
+      "counts": {
+        "DYN_CONFIRMED": 101,
+        "DYN_CONTRADICTED": 52,
+        "DYN_UNOBSERVED": 110
+      },
+      "contradiction_kinds": {
+        "DISPATCH_SEAM": 49,
+        "INSTANTIATION_SEAM": 3
+      },
+      "dispatch_seam_nodes": [
+        "kgspin_loom.build.builder.BuilderDeps",
+        "kgspin_loom.build.entity_resolution.CanonicalizationReport",
+        "kgspin_loom.build.entity_resolution.MergeRecord",
+        "kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
+        "kgspin_loom.build.world_graph.PartitionSpec",
+        "kgspin_loom.build.world_graph._pick_type",
+        "kgspin_loom.build.world_graph.source_from_edge_list",
+        "kgspin_loom.engine.assembly.AssemblyIndex",
+        "kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "kgspin_loom.engine.assembly.resolve_view._edge_score",
+        "kgspin_loom.engine.assembly.resolve_view._endpoint",
+        "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+        "kgspin_loom.engine.holistic_scorer.CalibrationMap",
+        "kgspin_loom.engine.merge_policy.MergePolicy",
+        "kgspin_loom.engine.merge_policy.MergeTier",
+        "kgspin_loom.engine.merge_policy._empty_tier_signals",
+        "kgspin_loom.snapping.audit.PrecisionReadout",
+        "kgspin_loom.snapping.candidates.CandidateProvider",
+        "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.__init__",
+        "kgspin_loom.snapping.candidates.MasterRowSpec",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider",
+        "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+        "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient",
+        "kgspin_loom.snapping.io.shadow_writer.ShadowWriter",
+        "kgspin_loom.snapping.matchers.base.Matcher",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+        "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+        "kgspin_loom.snapping.models.resolution.Resolution.snapped",
+        "kgspin_loom.snapping.normalize.NormalizationPolicy",
+        "kgspin_loom.snapping.normalize.NormalizationPolicy.all_suffixes",
+        "kgspin_loom.snapping.origin.InheritedEdgeSpec",
+        "kgspin_loom.snapping.origin.OriginGraphIndex",
+        "kgspin_loom.snapping.origin.OriginMaster",
+        "kgspin_loom.snapping.origin.OriginSnapConfig",
+        "kgspin_loom.snapping.origin.OriginSnapper",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper",
+        "kgspin_loom.snapping.search.SearchResults",
+        "kgspin_loom.snapping.search.SearchSectionNote",
+        "kgspin_loom.snapping.snap_chain.SnapChain.hops",
+        "kgspin_loom.snapping.trust.TrustPolicy",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.__post_init__",
+        "kgspin_loom.stitch.naive_join.JoinGuard",
+        "kgspin_loom.stitch.naive_join.JoinGuard.build._earn",
+        "kgspin_loom.stitch.naive_join.JoinStatistics.total_merges",
+        "kgspin_loom.stitch.naive_join.NodeIndex",
+        "kgspin_loom.stitch.naive_join.StitchSpec"
+      ],
+      "instantiation_seam_nodes": [
+        "kgspin_loom.build.world_graph.World.__init__",
+        "kgspin_loom.snapping.models.resolution.AuditResult",
+        "kgspin_loom.snapping.models.resolution.Resolution.__post_init__"
+      ],
+      "unobserved_nodes": [
+        "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for",
+        "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+        "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+        "kgspin_loom.engine.assembly.AssemblyIndex.is_materialized",
+        "kgspin_loom.engine.assembly.AssemblyIndex.pending_provenance",
+        "kgspin_loom.engine.assembly.AssemblyIndex.seed_source_graphs",
+        "kgspin_loom.engine.cache._version",
+        "kgspin_loom.engine.cache.materialize_snapshot",
+        "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.reset",
+        "kgspin_loom.engine.config.BridgeGapConfig.validate",
+        "kgspin_loom.engine.config.GoGConfig.clamp_k",
+        "kgspin_loom.engine.config.GoGConfig.clamp_n",
+        "kgspin_loom.engine.config.GoGConfig.from_env",
+        "kgspin_loom.engine.config.GoGConfig.validate",
+        "kgspin_loom.engine.config._env_float",
+        "kgspin_loom.engine.config._env_int",
+        "kgspin_loom.engine.config.detect_container_memory_limit",
+        "kgspin_loom.engine.expansion.ExpansionEngine",
+        "kgspin_loom.engine.expansion.ExpansionEngine._bridges",
+        "kgspin_loom.engine.expansion.ExpansionEngine._cand_brief",
+        "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+        "kgspin_loom.engine.expansion.ExpansionEngine._known_keys",
+        "kgspin_loom.engine.expansion.ExpansionEngine._needs_fetch",
+        "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+        "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+        "kgspin_loom.engine.expansion.ExpansionEngine.start",
+        "kgspin_loom.engine.expansion.LevelResult",
+        "kgspin_loom.engine.expansion.LevelResult.to_event",
+        "kgspin_loom.engine.lenses.BridgeRule.admits",
+        "kgspin_loom.engine.limits.CircuitBreaker.check",
+        "kgspin_loom.engine.limits.Telemetry.breaker_triggered",
+        "kgspin_loom.engine.limits.Telemetry.incr",
+        "kgspin_loom.engine.manifest_store.ManifestStore.save",
+        "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot",
+        "kgspin_loom.engine.manifest_store.snapshot_id_for",
+        "kgspin_loom.engine.merge_policy.MergePolicy.admits",
+        "kgspin_loom.engine.merge_policy.MergePolicy.admitted_signals",
+        "kgspin_loom.engine.merge_policy.MergePolicy.cca_threshold",
+        "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+        "kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+        "kgspin_loom.engine.merge_policy.MergePolicy.ris_threshold",
+        "kgspin_loom.engine.merge_policy._find",
+        "kgspin_loom.engine.merge_policy._is_master_node",
+        "kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+        "kgspin_loom.engine.merge_policy._surface_plural_folded",
+        "kgspin_loom.engine.merge_policy.policy_fingerprint",
+        "kgspin_loom.engine.merge_policy.signal_kinds_for",
+        "kgspin_loom.engine.scoring.obviousness.rank_bridge_candidates",
+        "kgspin_loom.engine.service.build_world_graph",
+        "kgspin_loom.engine.service.make_engine",
+        "kgspin_loom.engine.service.snap_world",
+        "kgspin_loom.snapping.bridged_view._promote_identity_on_snap",
+        "kgspin_loom.snapping.bridged_view.bridge_resolution",
+        "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.MasterRowSpec.from_dict",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider._unicorn_rows",
+        "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+        "kgspin_loom.snapping.candidates.master_candidate_from_row",
+        "kgspin_loom.snapping.candidates.search_variants",
+        "kgspin_loom.snapping.candidates.unicorn_candidate",
+        "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+        "kgspin_loom.snapping.matchers.fuzzy.jaro",
+        "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+        "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+        "kgspin_loom.snapping.normalize.NormalizationPolicy.from_dict",
+        "kgspin_loom.snapping.normalize._load_cached",
+        "kgspin_loom.snapping.normalize.load_normalization_policy",
+        "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+        "kgspin_loom.snapping.normalize.scoped_policy",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.candidates",
+        "kgspin_loom.snapping.origin.OriginGraphIndex.master_for",
+        "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+        "kgspin_loom.snapping.origin.OriginSnapper.snap",
+        "kgspin_loom.snapping.origin._no_snap_origin_view",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates",
+        "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+        "kgspin_loom.snapping.port_candidates._alias_pairs",
+        "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+        "kgspin_loom.snapping.port_candidates.index_masters",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap",
+        "kgspin_loom.snapping.snap_chain.capped_below_floor",
+        "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+        "kgspin_loom.snapping.trust.authority_of",
+        "kgspin_loom.snapping.trust.render_inherited_fields",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.master_types_for",
+        "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.shared_class_name",
+        "kgspin_loom.snapping.type_policy._load_cached",
+        "kgspin_loom.snapping.type_policy.load_type_compatibility",
+        "kgspin_loom.stitch.er.lineage.MergeLineage",
+        "kgspin_loom.stitch.er.snapper.CrossTypeRejection",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+        "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose",
+        "kgspin_loom.stitch.er.snapper._norm",
+        "kgspin_loom.stitch.er.snapper._strong_identity",
+        "kgspin_loom.stitch.naive_join.StitchSpec.from_dict",
+        "kgspin_loom.stitch.plural._load_cached",
+        "kgspin_loom.stitch.plural._load_irregulars_cached",
+        "kgspin_loom.stitch.plural.load_plural_exceptions",
+        "kgspin_loom.stitch.plural.load_plural_irregulars",
+        "kgspin_loom.stitch.repository.CountingClient.query"
+      ]
+    },
+    "rows": [
+      {
+        "node": "kgspin_loom.build.builder.BuilderDeps",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.entity_resolution.CanonicalizationReport",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.entity_resolution.MergeRecord",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.PartitionSpec",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.World",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.World.__init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "INSTANTIATION_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.World._touch_node",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.World.add_edge_record",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.World.set_stitch_spec",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._active_edges",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._bfs_bounded",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._degree_order",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._edge_id",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._edge_sort_key",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._pick_type",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._resolve_focus_seeds",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph._stitched_seed_ids",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.assemble_world",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.corroboration_status_for_class",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.node_id",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.partition_of",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.serialize_world",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.build.world_graph.source_from_edge_list",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.corroboration.Corroborator",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.corroboration.clamp01",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.corroboration.coerce_corroboration_status",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.corroboration.dedupe_independent",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.corroboration.noisy_or",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.document_frequency",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.is_materialized",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.pending_provenance",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.AssemblyIndex.seed_source_graphs",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.SourceGraph",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly._edge_corroboration_status",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly._store_key_meta",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly._upgrade_born_status",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.bridge_key",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.resolve_view",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.resolve_view._bridge_of",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.resolve_view._edge_score",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.assembly.resolve_view._endpoint",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.cache._version",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.cache.materialize_snapshot",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.reset",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.BridgeGapConfig.validate",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.GoGConfig.clamp_k",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.GoGConfig.clamp_n",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.GoGConfig.from_env",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.GoGConfig.validate",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config._env_float",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config._env_int",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.config.detect_container_memory_limit",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.corpus_of",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.corroboration_propagation.promote_corroboration",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine._bridges",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine._cand_brief",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine._frontier_entry",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine._known_keys",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine._needs_fetch",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.LevelResult",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.expansion.LevelResult.to_event",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.CalibrationMap",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.Score",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer._calibration_key_tuple",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer._snap_hop_confidence",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.calibration_key",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.score_entity",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.score_relationship",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.lenses.BridgeRule.admits",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.limits.Telemetry.breaker_triggered",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.limits.Telemetry.incr",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.manifest_store.ManifestStore.save",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.manifest_store.ManifestStore.save_snapshot",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.manifest_store.snapshot_id_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.admits",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.admitted_signals",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.cca_threshold",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.fingerprint",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.is_identity",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergePolicy.ris_threshold",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.MergeTier",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy._empty_tier_signals",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy._find",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy._is_master_node",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy._surface_plural_folded",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.scoring.obviousness.rank_bridge_candidates",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.service.build_world_graph",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.service.make_engine",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.engine.service.snap_world",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.audit.PrecisionReadout",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.bridged_view.BridgedEntityView",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.bridged_view._promote_identity_on_snap",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.CandidateProvider",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.CandidateProvider.candidates",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.__init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider.candidates",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.MasterRowSpec",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.MasterRowSpec.from_dict",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.SurrealCandidateProvider",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.SurrealCandidateProvider._unicorn_rows",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.SurrealCandidateProvider.candidates",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.master_candidate_from_row",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.search_variants",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.candidates.unicorn_candidate",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.config.SnapConfig",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.config.snap_method_for_key_type",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.engine.SnappingEngine",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.engine.SnappingEngine._resolution",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.engine.SnappingEngine.propose_many",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.io.shadow_writer.LiveGraphWriteBlocked",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.base.MatchOutcome",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.base.Matcher",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.base.Matcher.match",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.base.type_compatible",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.__init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.fuzzy.jaro",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.fuzzy.jaro_winkler",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.AuditResult",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "INSTANTIATION_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.Resolution",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.Resolution.__post_init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "INSTANTIATION_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.Resolution.snapped",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.models.resolution.no_snap",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.NormalizationPolicy",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.NormalizationPolicy.all_suffixes",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.NormalizationPolicy.from_dict",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize._load_cached",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize._normalize",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.default_policy",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.load_normalization_policy",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.normalize_for_match",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.normalize.scoped_policy",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.InheritedEdge",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.InheritedEdgeSpec",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginBridgedView",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginGraphIndex",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginGraphIndex.candidates",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginGraphIndex.master_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginMaster",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginSnapConfig",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginSnapper",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.origin.OriginSnapper.snap",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.origin._no_snap_origin_view",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates.PortCandidateProvider",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.candidates",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates.PortCandidateProvider.from_view",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates._alias_pairs",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.port_candidates.index_masters",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.readtime.ReadTimeSnapper",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.readtime.ReadTimeSnapper.from_view",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.readtime.ReadTimeSnapper.propose",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.readtime.ReadTimeSnapper.snap",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.search.SearchResults",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.search.SearchSectionNote",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.SnapChain",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.SnapChain.hops",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.SnapEdge",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.SnapEvidence",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.snap_chain.capped_below_floor",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.trust.TrustPolicy",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.trust.TrustedField",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.trust.authority_of",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.trust.render_inherited_fields",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeClass",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.__post_init__",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.class_names_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.classes_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.in_a_class",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.master_types_for",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.shared_class_name",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy._load_cached",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy._norm_type",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.default_policy",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.lineage.MergeLineage",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeRejection",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnap",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper.propose",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper._norm",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.er.snapper._strong_identity",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.Graph",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.Graph.from_dict",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.Graph.node_keys",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinGuard",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinGuard.allows",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinGuard.build._earn",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinPolicy",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinStatistics",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.JoinStatistics.total_merges",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.NearMiss",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.NodeIndex",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.NodeIndex.build",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.StitchSpec",
+        "status": "DYN_CONTRADICTED",
+        "seam_kind": "DISPATCH_SEAM",
+        "static_reachable": false,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.StitchSpec.from_dict",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.StitchedPath",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.StitchedPath.as_wire",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.StitchedPath.render",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join._node_key",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join._orientations",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.canonical_predicate",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.join_statistics",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.key_normalize",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.near_misses",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.normalize_surface",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.naive_join.surface_graph_frequency",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.plural._load_cached",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.plural._load_irregulars_cached",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.plural.default_plural_exceptions",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.plural.default_plural_irregulars",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.plural.load_plural_exceptions",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.plural.load_plural_irregulars",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      },
+      {
+        "node": "kgspin_loom.stitch.plural.strip_trailing_plural",
+        "status": "DYN_CONFIRMED",
+        "static_reachable": true,
+        "fired": true
+      },
+      {
+        "node": "kgspin_loom.stitch.repository.CountingClient.query",
+        "status": "DYN_UNOBSERVED",
+        "static_reachable": true,
+        "fired": false
+      }
+    ]
+  }
+}

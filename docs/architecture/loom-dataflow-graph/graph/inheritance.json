@@ -1,0 +1,92 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 13,
+  "edges": [
+    {
+      "from": "kgspin_loom.engine.anti_bridge.DeadGapError",
+      "base": "ValueError",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreakerTripped",
+      "base": "RuntimeError",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.ExecutionMode",
+      "base": "StrEnum",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.engine.compiler.join_spec_compiler.UnsupportedJoinSpecError",
+      "base": "ValueError",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.engine.manifest_store.SourceGraphSwapError",
+      "base": "ValueError",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.engine.merge_policy.MergeTier",
+      "base": "IntEnum",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.snapping.candidates.CandidateProvider",
+      "base": "Protocol",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.snapping.io.shadow_writer.LiveGraphWriteBlocked",
+      "base": "RuntimeError",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.snapping.matchers.base.Matcher",
+      "base": "Protocol",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "base": "Enum",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.snapping.models.resolution.AuditResult",
+      "base": "str",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.GateVerdict",
+      "base": "Enum",
+      "to": null,
+      "resolution": "external"
+    },
+    {
+      "from": "kgspin_loom.stitch.er.audit.GateVerdict",
+      "base": "str",
+      "to": null,
+      "resolution": "external"
+    }
+  ]
+}

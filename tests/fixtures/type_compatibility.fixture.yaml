@@ -1,0 +1,84 @@
+# Cross-type entity-resolution compatibility policy — TEST FIXTURE ONLY.
+#
+# ⚠️  THIS IS A FIXTURE, NOT THE PRODUCT CONFIG. loom is a DOMAIN-AGNOSTIC OSS
+#     engine: it ships ZERO entity-class / master-binding content. The ORG /
+#     CLINICAL classes and the FOOD/PERSON denylist below are DOMAIN content that
+#     belongs to the CALLER (the calling application), not to loom. They live here under `tests/`
+#     purely so loom's own cross-type-ER regression tests have a realistic policy
+#     to inject.
+#
+#     loom's default (`snapping.type_policy.default_policy()`) is the EMPTY policy —
+#     permissive, no classes, no denylist. The real caller injects its domain policy
+#     one of two ways:
+#       * pass a `TypeCompatibilityPolicy` into the snapper/matcher directly, OR
+#       * point `$LOOM_TYPE_COMPAT_CONFIG` at the caller's own YAML and let
+#         `load_type_compatibility()` / `default_policy()` pick it up.
+#     The cross-type-ER tests use the env-override path (see
+#     tests/kgspin_loom/stitch/er/conftest.py) to inject THIS fixture.
+#
+# DATA, not code: the loader reads + injects it, so editing the ontology never
+# forces a code redeploy and never reads a relative `src/` path.
+#
+# Semantics (kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy):
+#   * `classes`     — equivalence classes of entity/surface types that MAY denote
+#                     the SAME real-world entity, each with the master tables a
+#                     member surface is permitted to snap onto. A RESEARCH_LAB
+#                     surface and a COMPANY surface are both ORG → both may snap to
+#                     the same `company_master`/`unicorn_master`, which is what
+#                     lets `COMPANY|nvidia` and `RESEARCH_LAB|nvidia` collapse to
+#                     one master canonical_id.
+#   * `incompatible`— a hard DENYLIST. A surface of one of these types NEVER snaps
+#                     to a master outside its own (non-org/non-clinical) world,
+#                     even if a stray identity key collides. This is the poison-hub
+#                     guard: `FOOD|apple` must NOT snap to the `apple` COMPANY.
+#   * unknown/empty surface types stay PERMISSIVE (the identity-key test is then
+#                     the sole gate) — preserves the pre-existing snapping contract.
+#
+# The risk dial is still EXACT-tier conservative: this policy only widens WHICH
+# type pairs are *eligible*; the snap itself still requires an exact identity-key
+# match on exactly one master. No ticker/domain branches in code.
+version: 1
+
+classes:
+  # Organizations: a company, an issuer, and a research lab can all be the same
+  # legal/economic entity wearing a different hat across corpora.
+  ORG:
+    members:
+      - COMPANY
+      - ORG
+      - ORGANIZATION
+      - RESEARCH_LAB
+      - LAB
+      - ISSUER
+      - INSTITUTION
+      - UNIVERSITY
+    master_types:
+      - company_master
+      - unicorn_master
+
+  # Clinical studies resolve only to clinical masters (unchanged, kept data-driven).
+  CLINICAL:
+    members:
+      - CLINICAL_TRIAL
+      - TRIAL
+      - STUDY
+    master_types:
+      - clinical_master
+
+# Hard denylist — types that share a proper-noun SURFACE with real orgs
+# ("apple" the fruit vs Apple Inc., "amazon" the river vs Amazon) but denote a
+# different ONTOLOGICAL KIND, so they must never cross-snap onto an ORG/CLINICAL
+# master even when an exact name key collides. This is the poison-hub guard.
+#
+# NOTE intentionally NOT here: COMMERCIAL_OFFERING / PRODUCT / CHIP / MODEL and
+# other attribute-value types. Those stay PERMISSIVE so the EXACT identity-key
+# test rejects them STRUCTURALLY (seen-as-candidate → actively-rejected, not
+# silently type-filtered) — preserving the "active rejection"
+# contract the generic-term tests and the demo depend on.
+incompatible:
+  - FOOD
+  - PERSON
+  - LOCATION
+  - GPE
+  - CONDITION
+  - DISEASE

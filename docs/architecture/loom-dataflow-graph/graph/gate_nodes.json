@@ -1,0 +1,1715 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "count": 122,
+  "kinds_legend": [
+    "GATE",
+    "THRESHOLD",
+    "EARLY_RETURN",
+    "AGGREGATION",
+    "LLM",
+    "SELF_REF"
+  ],
+  "gate_nodes": [
+    {
+      "node": "kgspin_loom.build.caps.resolve_caps",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L34"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.entity_resolution.CanonicalizationReport.merged_away",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (merged_away)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.entity_resolution.CanonicalizationReport.multi_source_merges",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (multi_source_merges)",
+        "threshold compare @L75"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.entity_resolution.MergeRecord.fold",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (fold)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.entity_resolution._predicts_merge",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (_predicts_merge)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.entity_resolution.pairwise_merge_precision",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (pairwise_merge_precision)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.scorer.score_edge",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L73",
+        "threshold compare @L87"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.World.set_node_metadata",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L350"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.World.set_stitch_spec",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (set_stitch_spec)"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.build.world_graph._stitched_seed_ids",
+      "kinds": [
+        "AGGREGATION",
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L739",
+        "name~aggregation (_stitched_seed_ids)"
+      ],
+      "reachable_in_pipelines": [
+        "serialize_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.assemble_world",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (assemble_world)",
+        "threshold compare @L517"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.build_world_from_corpus",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle cfg.get @L587"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.corroboration_status_for_class",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (corroboration_status_for_class)"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.serialize_world",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle caps.get @L831",
+        "config toggle caps.get @L834",
+        "threshold compare @L881"
+      ],
+      "reachable_in_pipelines": [
+        "serialize_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.build.world_graph.source_from_collapsed_triples",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (source_from_collapsed_triples)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.corroboration.clamp01",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L127",
+        "threshold compare @L135"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.corroboration.coerce_corroboration_status",
+      "kinds": [
+        "AGGREGATION",
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L83",
+        "name~aggregation (coerce_corroboration_status)"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_rows",
+        "build_world_graph",
+        "corroborate_node",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.corroboration.dedupe_independent",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (dedupe_independent)"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.corroboration.to_corroboration_wire",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (to_corroboration_wire)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.adapters.surrealdb_adapter._entity_type_filter",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L461"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.adapters.surrealdb_adapter._quote_ident",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L180"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.adapters.surrealdb_adapter.compile_predicate",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L234"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.assembly.AssemblyIndex.bridges_for",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L578"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.assembly._edge_corroboration_status",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (_edge_corroboration_status)",
+        "threshold compare @L92"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.assembly._upgrade_born_status",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L121",
+        "threshold compare @L124"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_rows"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.assembly.resolve_view",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (resolve_view)",
+        "threshold compare @L734",
+        "threshold compare @L796"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.cache.open_pinned_view",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L204"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.admit",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L162",
+        "threshold compare @L166"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.compiler.join_spec_compiler.CircuitBreaker.is_unbounded",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L134"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components.BridgeGapReport.degenerate",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L224"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components._boundary_score",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle config.df_band_max @L160",
+        "config toggle config.df_band_min @L160",
+        "threshold compare @L160"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components._non_hub_keys",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.hub_cap @L166"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components.bridge_gap_report",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle config.top_k @L261",
+        "config toggle config.top_k @L266",
+        "config toggle config.top_k @L284",
+        "config toggle config.top_k @L298",
+        "config toggle config.top_k @L320",
+        "threshold compare @L256"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components.summarize_admission_tags",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L428"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.components.tag_admission_on_resume",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L410"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.config.BridgeGapConfig.from_env",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle cfg.validate @L226"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.config.BridgeGapConfig.validate",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L230",
+        "threshold compare @L232",
+        "threshold compare @L234"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.config.GoGConfig.from_env",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle cfg.memory_breaker_bytes @L154",
+        "config toggle cfg.validate @L153",
+        "threshold compare @L154"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.config.GoGConfig.memory_breaker_bytes",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L187",
+        "threshold compare @L187"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.config.GoGConfig.validate",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L164",
+        "threshold compare @L166",
+        "threshold compare @L168",
+        "threshold compare @L170"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.config._env_float",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "early-return guard @L82",
+        "os.environ gate @L81"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.config._env_int",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L69",
+        "os.environ gate @L68",
+        "threshold compare @L75"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.config.detect_container_memory_limit",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L62"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.corroboration_propagation.NodeCorroboration.corroborated",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (corroborated)",
+        "threshold compare @L128"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (corroborate_node)",
+        "threshold compare @L182",
+        "threshold compare @L183"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "corroborate_node",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.corroboration_propagation.independent_source_of",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L102"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "corroborate_node",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.corroboration_propagation.promote_corroboration",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (promote_corroboration)"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "corroborate_node",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.clamp_n @L336",
+        "config toggle config.max_n @L338"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.expand_level",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle config.clamp_k @L184",
+        "config toggle config.max_candidates_per_level @L215",
+        "threshold compare @L251"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.expansion.ExpansionEngine.start",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.clamp_k @L151",
+        "config toggle config.clamp_n @L150"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.holistic_scorer.CalibrationMap.apply",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L107"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.holistic_scorer._snap_hop_confidence",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L172"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.holistic_scorer.reconcile_view",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (reconcile_view)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.holistic_scorer.snap_chain_confidence",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L193"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.lenses.BridgeRule.admits",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L36"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.limits.CircuitBreaker.check",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle cfg.max_frontier @L130",
+        "config toggle cfg.max_frontier @L133",
+        "config toggle cfg.max_source_graphs @L136",
+        "config toggle cfg.max_source_graphs @L140",
+        "config toggle cfg.memory_breaker_bytes @L143",
+        "threshold compare @L144",
+        "threshold compare @L146"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.manifest_store.ManifestStore.archive",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L123"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.manifest_store.ManifestStore.delete",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L139"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.merge_policy._nonmaster_exact_key",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L288"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.merge_policy._surface_plural_folded",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (_surface_plural_folded)"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle policy.admits @L389",
+        "config toggle policy.admits @L399",
+        "config toggle policy.cannot_link_distinct_masters @L386",
+        "config toggle policy.is_identity @L363",
+        "config toggle policy.nonmaster_cluster_tripwire @L412",
+        "config toggle policy.nonmaster_decline_over @L411",
+        "early-return guard @L363",
+        "threshold compare @L420"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.merge_policy.policy_fingerprint",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.fingerprint @L239"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.merge_policy.signal_kinds_for",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.cca_threshold @L261",
+        "config toggle policy.ris_threshold @L259"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.engine.scoring.obviousness.pairwise_discovery_accuracy",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L198"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.scoring.obviousness.random_baseline_accuracy",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L216",
+        "threshold compare @L216"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.service.assemble_index",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (assemble_index)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.engine.service.iter_expansion_frames",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.clamp_n @L278",
+        "config toggle config.max_n @L281"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.provenance.contract.project_provenance",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L141"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.provenance.contract.project_source_span",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L75",
+        "threshold compare @L86"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.provenance.contract.validate_provenance",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L102",
+        "threshold compare @L108"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.provenance.stitch_provenance.are_comparable",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L116"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.provenance.stitch_provenance.stitch_provenance",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (stitch_provenance)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.audit.blast_radius",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L132"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.audit.precision_from_audit",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L87"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.audit.wilson_interval",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L59"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.bridged_view._promote_identity_on_snap",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L61",
+        "threshold compare @L61"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.bridged_view.bridge_resolution",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L172"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.engine.SnappingEngine.__init__",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.enable_fuzzy @L39"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.engine.SnappingEngine._resolution",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L96"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.io.shadow_writer.ShadowWriter.metrics",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L136"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher._decide",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L95"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher._strongest_key_type",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.key_type_precedence @L123"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle config.exact_normalized_confidence @L80",
+        "config toggle config.exact_strict_confidence @L75",
+        "config toggle config.min_surface_len @L49"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle cfg.fuzzy_max_candidate_collision @L131",
+        "config toggle cfg.fuzzy_max_confidence @L135",
+        "config toggle cfg.fuzzy_max_levenshtein @L120",
+        "config toggle cfg.fuzzy_min_jaro_winkler @L120",
+        "config toggle cfg.fuzzy_min_surface_len @L107",
+        "early-return guard @L125",
+        "threshold compare @L107",
+        "threshold compare @L120"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.fuzzy.calibrate",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L198"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.fuzzy.jaro",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L54"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.matchers.fuzzy.levenshtein",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L33"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.normalize._normalize",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L178"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.normalize.default_policy",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "early-return guard @L138",
+        "os.environ gate @L140"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.all_suffixes @L155"
+      ],
+      "reachable_in_pipelines": [
+        "assembly_from_store",
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.normalize.normalize_for_match_strict",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.safe_suffixes @L169"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.normalize.scoped_policy",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L124"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.origin.OriginBridgedView.corroboration_status",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (corroboration_status)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.origin.OriginSnapper._origin_view",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L453"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.port_candidates.entity_to_master_candidate",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L110"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.search.sectioned_search",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L114"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.snap_chain.SnapChain.compounded_confidence",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L165"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "resolve_view"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.snap_chain.SnapChain.is_multihop",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L130"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.snapping.snap_chain.capped_below_floor",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L190"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.trust.TrustPolicy.authority_of",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L88",
+        "threshold compare @L89"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible",
+      "kinds": [
+        "EARLY_RETURN"
+      ],
+      "evidence": [
+        "early-return guard @L115"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.type_policy.default_policy",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "os.environ gate @L220"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.snapping.type_policy.load_type_compatibility",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "early-return guard @L185",
+        "os.environ gate @L184"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph",
+        "snap_propose"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.er.audit.count_cross_type_opportunities",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle policy.class_names_for @L199",
+        "threshold compare @L208"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.stitch.er.audit.evaluate_gate",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L139",
+        "threshold compare @L142"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._masters_from_peers",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.in_a_class @L179"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._peer_master",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.master_types_for @L144"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.er.snapper.CrossTypeSnapper._propose_one",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.class_names_for @L280",
+        "config toggle policy.compatible @L241",
+        "config toggle policy.in_a_class @L244",
+        "config toggle policy.shared_class_name @L279",
+        "early-return guard @L243"
+      ],
+      "reachable_in_pipelines": [
+        "build_world_graph"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.block_reason",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "config toggle policy.frequency_guard_types @L407",
+        "config toggle policy.frequency_k @L412",
+        "early-return guard @L414"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.JoinGuard.build",
+      "kinds": [
+        "GATE",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "config toggle policy.frequency_guard_types @L383",
+        "config toggle policy.frequency_k @L386",
+        "config toggle policy.provenance_allowlist @L363",
+        "threshold compare @L386"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.JoinStatistics.total_merges",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (total_merges)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.has_intrinsic_casing_evidence",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L247",
+        "threshold compare @L253"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.near_misses",
+      "kinds": [
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "threshold compare @L778"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (stitch_two_hop)"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.plural.default_plural_exceptions",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "os.environ gate @L173"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "assembly_from_store",
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view",
+        "serialize_world",
+        "snap_propose",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.plural.default_plural_irregulars",
+      "kinds": [
+        "GATE"
+      ],
+      "evidence": [
+        "os.environ gate @L182"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "assembly_from_store",
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view",
+        "serialize_world",
+        "snap_propose",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.plural.load_plural_exceptions",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "early-return guard @L132",
+        "os.environ gate @L131"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "assembly_from_store",
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view",
+        "serialize_world",
+        "snap_propose",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.plural.load_plural_irregulars",
+      "kinds": [
+        "EARLY_RETURN",
+        "GATE"
+      ],
+      "evidence": [
+        "early-return guard @L146",
+        "os.environ gate @L145"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "assembly_from_store",
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view",
+        "serialize_world",
+        "snap_propose",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.stitch.plural.strip_trailing_plural",
+      "kinds": [
+        "EARLY_RETURN",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "early-return guard @L220",
+        "threshold compare @L220",
+        "threshold compare @L237"
+      ],
+      "reachable_in_pipelines": [
+        "assemble_world",
+        "assembly_from_store",
+        "build_world_graph",
+        "cluster_view_by_policy",
+        "resolve_view",
+        "serialize_world",
+        "snap_propose",
+        "stitch_two_hop"
+      ],
+      "on_live_path": true
+    },
+    {
+      "node": "kgspin_loom.storage.views.CanonicalIndex._collapse",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (_collapse)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.storage.views.CanonicalIndex._uncollapsed_view",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (_uncollapsed_view)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
+      "node": "kgspin_loom.storage.views.CanonicalIndex.resolve_view",
+      "kinds": [
+        "AGGREGATION",
+        "THRESHOLD"
+      ],
+      "evidence": [
+        "name~aggregation (resolve_view)",
+        "threshold compare @L119"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    }
+  ]
+}

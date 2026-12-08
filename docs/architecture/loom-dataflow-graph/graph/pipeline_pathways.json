@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "schema_version": "2.0",
+    "builder": "ast_build.py (code-introspecting; regenerates from source)",
+    "ported_from": "kgspin-core docs/architecture/pipeline-dataflow-graph/ast_build.py",
+    "node_id_convention": "module.Class.func (full dotted module under kgspin_loom)",
+    "source_root": "src/kgspin_loom/{engine,stitch,snapping,join_strategies,build}/ + corroboration.py + storage/views.py + provenance/{stitch_provenance,contract}.py",
+    "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
+    "determinism": "stdlib ast+json only; sorted output; re-run == identical."
+  },
+  "pipelines": {
+    "assemble_world": {
+      "entry": "kgspin_loom.build.world_graph.assemble_world",
+      "reachable_nodes": 36,
+      "live_edges": 40,
+      "dynamic_unresolved_edges": 6,
+      "dynamic_seams_sample": [
+        "assemble_world->add_edge_record",
+        "assemble_world->set_stitch_spec",
+        "join_statistics->block_reason",
+        "join_statistics->build",
+        "join_statistics->node_keys",
+        "stitch_two_hop->allows"
+      ]
+    },
+    "assembly_from_graph_view": {
+      "entry": "kgspin_loom.engine.assembly.AssemblyIndex.from_graph_view",
+      "reachable_nodes": 3,
+      "live_edges": 2,
+      "dynamic_unresolved_edges": 0,
+      "dynamic_seams_sample": []
+    },
+    "assembly_from_rows": {
+      "entry": "kgspin_loom.engine.assembly.AssemblyIndex.from_rows",
+      "reachable_nodes": 5,
+      "live_edges": 4,
+      "dynamic_unresolved_edges": 0,
+      "dynamic_seams_sample": []
+    },
+    "assembly_from_store": {
+      "entry": "kgspin_loom.engine.assembly.AssemblyIndex.from_store",
+      "reachable_nodes": 34,
+      "live_edges": 28,
+      "dynamic_unresolved_edges": 5,
+      "dynamic_seams_sample": [
+        "from_store->query",
+        "load_normalization_policy->from_dict",
+        "query->match",
+        "query->query"
+      ]
+    },
+    "build_world_graph": {
+      "entry": "kgspin_loom.engine.service.build_world_graph",
+      "reachable_nodes": 171,
+      "live_edges": 175,
+      "dynamic_unresolved_edges": 57,
+      "dynamic_seams_sample": [
+        "_bridges->bridges_for",
+        "_frontier_entry->document_frequency",
+        "_masters_from_peers->in_a_class",
+        "_needs_fetch->pending_provenance",
+        "_origin_view->compounded_confidence",
+        "_origin_view->master_for",
+        "_peer_master->master_types_for",
+        "_propose_one->class_names_for",
+        "_propose_one->compatible",
+        "_propose_one->in_a_class",
+        "_propose_one->match",
+        "_propose_one->shared_class_name",
+        "_unicorn_rows->query",
+        "authority_of->authority_of",
+        "build_world_graph->_frontier_entry",
+        "build_world_graph->bridges_for",
+        "build_world_graph->expand",
+        "build_world_graph->query",
+        "build_world_graph->save",
+        "build_world_graph->snap",
+        "build_world_graph->start",
+        "build_world_graph->to_event",
+        "candidates->candidates",
+        "check->breaker_triggered",
+        "cluster_view_by_policy->admits",
+        "cluster_view_by_policy->is_identity",
+        "expand->clamp_n",
+        "expand_level->breaker_triggered",
+        "expand_level->check",
+        "expand_level->clamp_k",
+        "expand_level->document_frequency",
+        "expand_level->incr",
+        "expand_level->is_materialized",
+        "from_env->validate",
+        "load_normalization_policy->from_dict",
+        "materialize_snapshot->save_snapshot",
+        "policy_fingerprint->fingerprint",
+        "propose->candidates",
+        "propose->match",
+        "propose->propose"
+      ]
+    },
+    "cluster_view_by_policy": {
+      "entry": "kgspin_loom.engine.merge_policy.cluster_view_by_policy",
+      "reachable_nodes": 22,
+      "live_edges": 19,
+      "dynamic_unresolved_edges": 4,
+      "dynamic_seams_sample": [
+        "cluster_view_by_policy->admits",
+        "cluster_view_by_policy->is_identity",
+        "signal_kinds_for->cca_threshold",
+        "signal_kinds_for->ris_threshold"
+      ]
+    },
+    "corroborate_node": {
+      "entry": "kgspin_loom.engine.corroboration_propagation.corroborate_node",
+      "reachable_nodes": 6,
+      "live_edges": 6,
+      "dynamic_unresolved_edges": 0,
+      "dynamic_seams_sample": []
+    },
+    "resolve_view": {
+      "entry": "kgspin_loom.engine.assembly.resolve_view",
+      "reachable_nodes": 45,
+      "live_edges": 55,
+      "dynamic_unresolved_edges": 7,
+      "dynamic_seams_sample": [
+        "cluster_view_by_policy->admits",
+        "cluster_view_by_policy->is_identity",
+        "score_entity->apply",
+        "score_relationship->apply",
+        "signal_kinds_for->cca_threshold",
+        "signal_kinds_for->ris_threshold",
+        "snap_chain_confidence->compounded_confidence"
+      ]
+    },
+    "serialize_world": {
+      "entry": "kgspin_loom.build.world_graph.serialize_world",
+      "reachable_nodes": 19,
+      "live_edges": 20,
+      "dynamic_unresolved_edges": 1,
+      "dynamic_seams_sample": [
+        "serialize_world->as_wire"
+      ]
+    },
+    "snap_propose": {
+      "entry": "kgspin_loom.snapping.engine.SnappingEngine.propose",
+      "reachable_nodes": 52,
+      "live_edges": 45,
+      "dynamic_unresolved_edges": 9,
+      "dynamic_seams_sample": [
+        "_unicorn_rows->query",
+        "candidates->candidates",
+        "load_normalization_policy->from_dict",
+        "propose->candidates",
+        "propose->match",
+        "query->match",
+        "query->query",
+        "type_compatible->compatible"
+      ]
+    },
+    "stitch_two_hop": {
+      "entry": "kgspin_loom.stitch.naive_join.stitch_two_hop",
+      "reachable_nodes": 15,
+      "live_edges": 15,
+      "dynamic_unresolved_edges": 1,
+      "dynamic_seams_sample": [
+        "stitch_two_hop->allows"
+      ]
+    }
+  },
+  "cross_pipeline": {
+    "shared_by_all_entries": 0,
+    "union_all_entries": 211,
+    "per_entry_unique_counts": {
+      "assemble_world": 20,
+      "assembly_from_graph_view": 0,
+      "assembly_from_rows": 2,
+      "assembly_from_store": 1,
+      "build_world_graph": 79,
+      "cluster_view_by_policy": 0,
+      "corroborate_node": 0,
+      "resolve_view": 0,
+      "serialize_world": 9,
+      "snap_propose": 0,
+      "stitch_two_hop": 0
+    },
+    "n_entries_resolved": 11
+  },
+  "note": "Reachable subgraph per entry over static+dynamic-candidate call edges. Static skeleton \u2014 dynamic dispatch may prune some edges at runtime (see dynamic_trace_reconciliation.md)."
+}

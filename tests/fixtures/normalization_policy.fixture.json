@@ -1,0 +1,22 @@
+{
+  "_comment": [
+    "Caller-injected normalization policy — a TEST FIXTURE, not loom content.",
+    "loom's snapping/normalize.py ships an EMPTY suffix policy; the corporate",
+    "legal-form gazetteer that used to be welded into the engine lives here and",
+    "is injected via $LOOM_NORMALIZATION_POLICY_CONFIG, exactly as a real",
+    "deployment injects its own.",
+    "safe = pure entity-FORM boilerplate, never identity-bearing.",
+    "ambiguous = CAN be identity-bearing ('Liberty Group' != 'Liberty'), so the",
+    "strict normalizer keeps them."
+  ],
+  "suffix_tiers": {
+    "safe": [
+      "incorporated", "inc",
+      "corporation", "corp",
+      "limited", "ltd",
+      "llc", "llp", "lp", "plc",
+      "sa", "ag", "nv", "bv", "gmbh", "spa", "as", "oyj", "ab"
+    ],
+    "ambiguous": ["company", "co", "holdings", "holding", "group"]
+  }
+}
