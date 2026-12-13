@@ -1,8 +1,8 @@
 name: release
 
 # A v* tag builds the distributions, checks them, runs the test suite against
-# the built wheel, publishes to TestPyPI, then waits for a reviewer on the
-# "pypi" environment before publishing to PyPI. Uploads use trusted publishing
+# the built wheel, then waits for a reviewer on the "pypi" environment before
+# publishing to PyPI. Uploads use trusted publishing
 # (OIDC): no API token is stored in the repository.
 
 on:
@@ -77,28 +77,9 @@ jobs:
       - name: Run tests
         run: python -m pytest -q -m "not live_db"
 
-  publish-testpypi:
-    name: Publish to TestPyPI
-    needs: [build, test]
-    runs-on: ubuntu-latest
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/project/kgspin-loom/
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-        with:
-          name: dist
-          path: dist/
-      - uses: pypa/gh-action-pypi-publish@76f52bc884231f62b9a034ebfe128415bbaabdfc # v1.12.4
-        with:
-          repository-url: https://test.pypi.org/legacy/
-          skip-existing: true
-
   publish-pypi:
     name: Publish to PyPI
-    needs: publish-testpypi
+    needs: [build, test]
     runs-on: ubuntu-latest
     # The "pypi" environment has a required reviewer: this job waits for
     # approval before it can request the OIDC token.
