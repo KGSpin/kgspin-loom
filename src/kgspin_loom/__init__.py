@@ -14,4 +14,4 @@ and NO extraction (that is kgspin-core's job): it depends on the extractor's OUT
 shapes, never on its internals.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

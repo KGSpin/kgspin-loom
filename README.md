@@ -39,24 +39,32 @@ already produced.
 `docs/ENTRY-POINTS.md` lists every command and every SDK name with its
 description; it is generated from the code.
 
-## Install from source
+## Install
 
-Loom is not on PyPI, and neither is its dependency `kgspin-interface`. Python
-3.11 or later.
+Python 3.11 or later.
 
 ```bash
-git clone https://github.com/kgspin/kgspin-interface
-git clone https://github.com/kgspin/kgspin-loom
-python -m venv .venv
-source .venv/bin/activate
-pip install ./kgspin-interface
-pip install -e "./kgspin-loom[test]"        # add ",retrieval" for hybrid retrieval
+pip install kgspin-loom
 ```
 
-Runtime dependencies: `kgspin-interface` and `PyYAML`. The optional `retrieval`
-extra adds `sentence-transformers`, `rank-bm25` and `numpy`; on a machine
-without a GPU, install PyTorch from its CPU index first to avoid the CUDA
-wheels.
+This also installs its runtime dependencies, `kgspin-interface` and `PyYAML`.
+For hybrid retrieval, install the optional extra:
+
+```bash
+pip install "kgspin-loom[retrieval]"
+```
+
+The `retrieval` extra adds `sentence-transformers`, `rank-bm25` and `numpy`; on
+a machine without a GPU, install PyTorch from its CPU index first to avoid the
+CUDA wheels.
+
+To work on loom itself, install a clone in editable mode with the test extra:
+
+```bash
+git clone https://github.com/kgspin/kgspin-loom
+cd kgspin-loom
+pip install -e ".[test]"        # add ",retrieval" for hybrid retrieval
+```
 
 ## Quickstart
 
@@ -98,8 +106,9 @@ edge was produced. For the graph-of-graphs engine over a store, see
 
 ## Tests
 
+From a source checkout installed as above:
+
 ```bash
-cd kgspin-loom
 pytest -q
 ```
 
@@ -120,7 +129,6 @@ path, so they need a source checkout installed editable (`pip install -e`):
 
 ## Known limitations
 
-- Not on PyPI; install from source, with `kgspin-interface` installed first.
 - The console commands, the default bundle-registry path
   (`kgspin_loom.gate.registry.DEFAULT_REGISTRY_PATH`) and the data-flow graph
   tooling resolve paths relative to a source checkout. Point

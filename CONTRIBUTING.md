@@ -32,8 +32,8 @@ Pull requests with unsigned commits cannot be merged. To sign off commits you al
 
 ## Setting up
 
-The project installs from source (it is not on PyPI). It depends on `kgspin-interface`, which is not on PyPI
-either; install it from its source first, then loom. See the README for the commands.
+Clone the repository and install it in editable mode with the test extra: `pip install -e ".[test]"`. Its
+dependencies, including `kgspin-interface`, install from PyPI. See the README for details.
 
 ## Running the tests
 

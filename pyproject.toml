@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kgspin-loom"
-version = "0.1.0"
+version = "0.1.1"
 description = "Loom: joins per-document knowledge graphs into a federated graph by shared canonical entities. Deterministic; the join path makes no model calls and owns no database."
 readme = "README.md"
 license = "Apache-2.0"
@@ -13,11 +13,16 @@ authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
 requires-python = ">=3.11"
 dependencies = [
     # The shared data contracts (GraphStore protocol, join spec, provenance, hashing).
-    # Not on PyPI: install it from source first (see README).
     "kgspin-interface>=0.45",
     # Imported at module level by stitch/plural.py and snapping/type_policy.py.
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/KGSpin/kgspin-loom"
+Source = "https://github.com/KGSpin/kgspin-loom"
+Changelog = "https://github.com/KGSpin/kgspin-loom/blob/main/CHANGELOG.md"
+Issues = "https://github.com/KGSpin/kgspin-loom/issues"
 
 [project.scripts]
 # Every intended way to run loom, one command per job, variants as subcommands;

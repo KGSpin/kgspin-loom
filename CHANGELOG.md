@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are recorded here. Versions follow
+[Semantic Versioning](https://semver.org/).
+
+## 0.1.1 — 2026-12-12
+
+### Changed
+
+- Published on PyPI: install with `pip install kgspin-loom`. Its dependency
+  `kgspin-interface` now installs from PyPI too, so a source checkout is no
+  longer required to use the library.
+- README, CONTRIBUTING and SECURITY updated for installation from PyPI; the
+  README is the PyPI project page.
+- Project URLs (source, changelog, issues) added to the package metadata.
+
+### Added
+
+- Release workflow: a `v*` tag builds the sdist and wheel, checks them with
+  `twine check --strict`, runs the test suite, uploads to TestPyPI and then,
+  after manual approval, to PyPI, using trusted publishing.
+
+No change to the library code or its behaviour.
+
+## 0.1.0 — first public release
+
+- Initial public release, installed from source.
