@@ -41,7 +41,7 @@ description; it is generated from the code.
 
 ## Install
 
-Python 3.11 or later. Tested on macOS (Apple silicon); Linux and Windows should work but are not tested end to end.
+Python 3.11 or later. Tested on macOS (Apple silicon); Linux and Windows should work but are untested end to end.
 Most users should install `kgspin` with the `loom` extra, which brings in kgspin-core,
 kgspin-blueprint and this package together:
 
