@@ -41,7 +41,15 @@ description; it is generated from the code.
 
 ## Install
 
-Python 3.11 or later.
+Python 3.11 or later. Most users should install `kgspin` with the `loom` extra, which brings in kgspin-core,
+kgspin-blueprint and this package together:
+
+```bash
+pip install "kgspin[loom]"
+```
+
+Install kgspin-loom on its own only when you have a reason: you are adding resolution to an existing kgspin-core
+install, or you join graphs that were extracted elsewhere.
 
 ```bash
 pip install kgspin-loom
