@@ -17,8 +17,9 @@ the company names and identifiers used as sample values are public facts.
 2. Models downloaded at run time (not included in this repository)
 ==================================================================
 
-Only when the optional `retrieval` extra is installed and the default embedder
-is used, the software downloads the model weights below from a third-party
+Only when the optional `retrieval` extra is installed and the caller passes
+`embed_fn=real_embedder` (the default embedder, `hash_embedder`, downloads
+nothing), the software downloads the model weights below from a third-party
 endpoint the first time they are used. They are not part of this repository
 and are not covered by the Apache License.
 

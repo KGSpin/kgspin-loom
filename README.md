@@ -8,14 +8,16 @@ or render however you like.
 
 **No LLM in the join.** Loom's join path (stitching, assembly, snapping,
 membership gating, scoring, serialization) is deterministic and makes no model
-calls. The same inputs and the same join spec give the same joined graph, and
-the join spec's content hash is stamped into the result's provenance.
+calls. The same inputs and the same join spec give the same joined graph.
+`kgspin_loom.provenance` can compute a join spec's content hash, but no build
+path stamps that hash into the result yet.
 
 **No database, no extraction.** Loom never imports a database driver and never
 opens a connection (a test enforces that it never imports `surrealdb`). Features
-that need storage take a store object you inject: any graph store implementing
-the `GraphStore` protocol from
-[kgspin-interface](https://github.com/kgspin/kgspin-interface). Loom does not extract
+that need storage take a store object you inject. The graph-of-graphs engine
+takes any graph store implementing the `GraphStore` protocol from
+[kgspin-interface](https://github.com/kgspin/kgspin-interface); some other
+modules need a SurrealDB client (see Known limitations). Loom does not extract
 entities from text either; it consumes graphs an extractor such as kgspin-core
 already produced.
 
@@ -32,7 +34,7 @@ already produced.
 | `kgspin_loom.serialization` | the schema-declared metadata serializer (`master_type`, `corroboration_status` on every node and edge) |
 | `kgspin_loom.provenance` | the join-spec content hash and the evidence contract |
 | `kgspin_loom.ingest` | `run_ingestion_batch`, the provenance-stamped, checkpointed ingest contract over an injected store client |
-| `kgspin_loom.retrieval` | BM25 + vector + RRF ranking over joined graph data (needs the `retrieval` extra) |
+| `kgspin_loom.retrieval` | BM25 + vector + RRF ranking, sent as SurrealDB queries through an injected client |
 | `kgspin_loom.eval` | the Wilson lower-bound measurement and the divergence logger |
 | `kgspin_loom.sdk` | the one public import surface: `from kgspin_loom.sdk import ...` |
 
@@ -41,7 +43,8 @@ description; it is generated from the code.
 
 ## Install
 
-Python 3.11 or later. Tested on macOS (Apple silicon); Linux and Windows should work but are untested end to end.
+Python 3.11 or later. Tested on macOS (Apple silicon). The release workflow runs the tests on Linux with Python 3.11
+to 3.13. Windows is untested.
 Most users should install `kgspin` with the `loom` extra, which brings in kgspin-core,
 kgspin-blueprint and this package together:
 
@@ -142,15 +145,28 @@ path, so they need a source checkout installed editable (`pip install -e`):
   (`kgspin_loom.gate.registry.DEFAULT_REGISTRY_PATH`) and the data-flow graph
   tooling resolve paths relative to a source checkout. Point
   `LOOM_BUNDLE_REGISTRY` at your own registry file, or pass a path to
-  `BundleRegistry.from_file`; no registry file ships.
+  `BundleRegistry.from_file`; no registry file ships. The variable is read once,
+  when `kgspin_loom.gate.registry` is first imported, and `~` is not expanded.
 - `kgspin_loom.engine.adapters.SurrealDBAdapter` is deprecated and kept only for
   the parity test; storage-backed code should go through an injected
   `GraphStore`.
+- Not every storage feature goes through `GraphStore` yet. These modules send
+  SurrealDB queries (SurrealQL) through the client you pass and need a SurrealDB
+  store with loom's tables: `LoomAPI`, `kgspin_loom.retrieval`,
+  `kgspin_loom.engine.manifest_store` (the `manifest_store` argument of
+  `build_world_graph`), `kgspin_loom.engine.cache`, `kgspin_loom.build.builder`,
+  `kgspin_loom.stitch.repository`, `kgspin_loom.stitch.er.bridge`,
+  `kgspin_loom.api`, `kgspin_loom.gate.repository`,
+  `kgspin_loom.registries.anti_alias`, `kgspin_loom.storage.views`,
+  `kgspin_loom.snapping.candidates` and `kgspin_loom.jobs.cleanup`.
 - Some test file names carry historical stage labels (`test_a3_unit.py`,
   `test_b2_*.py`); they are kept as they are.
-- With the `retrieval` extra, the default embedder downloads
-  `sentence-transformers/all-MiniLM-L6-v2` on first use; the revision is not
-  pinned and the weights are not hash-checked (see `NOTICE` and `SECURITY.md`).
+- The default embedder for vector search is `hash_embedder`: an offline
+  token-hash embedder with no semantic similarity, even with the `retrieval`
+  extra installed. To use `sentence-transformers/all-MiniLM-L6-v2`, pass
+  `embed_fn=real_embedder` (from `kgspin_loom.retrieval.surreal_retrieval`). It
+  downloads the model on first use; the revision is not pinned and the weights
+  are not hash-checked (see `NOTICE` and `SECURITY.md`).
 
 ## Licence and contacts
 

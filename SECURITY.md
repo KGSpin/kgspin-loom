@@ -35,8 +35,9 @@ Security fixes are made on the latest release only; older releases are not patch
 - **Graph store.** loom owns no database and opens no connection. Storage-backed features take a store object the
   calling application supplies; that object, its credentials and its access controls are the application's
   responsibility.
-- **Model weights (optional).** With the `retrieval` extra, the default embedder downloads
-  `sentence-transformers/all-MiniLM-L6-v2` from Hugging Face on first use. The weights are not verified against a
+- **Model weights (optional).** The default embedder, `hash_embedder`, is offline and downloads nothing. With the
+  `retrieval` extra, passing `embed_fn=real_embedder` downloads `sentence-transformers/all-MiniLM-L6-v2` from Hugging
+  Face on first use. The weights are not verified against a
   hash and the revision is not pinned. In restricted environments, pre-download and review the weights, or inject
   your own embedder.
 
