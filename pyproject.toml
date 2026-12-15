@@ -13,7 +13,7 @@ authors = [{ name = "Pireno, LLC", email = "info@kgspin.pro" }]
 requires-python = ">=3.11"
 dependencies = [
     # The shared data contracts (GraphStore protocol, join spec, provenance, hashing).
-    "kgspin-interface>=0.45",
+    "kgspin-interface>=0.59.1",
     # Imported at module level by stitch/plural.py and snapping/type_policy.py.
     "pyyaml>=6.0",
 ]
