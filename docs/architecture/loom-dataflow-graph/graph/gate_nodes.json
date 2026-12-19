@@ -104,7 +104,7 @@
         "EARLY_RETURN"
       ],
       "evidence": [
-        "early-return guard @L350"
+        "early-return guard @L359"
       ],
       "reachable_in_pipelines": [],
       "on_live_path": false
@@ -129,7 +129,7 @@
         "EARLY_RETURN"
       ],
       "evidence": [
-        "early-return guard @L739",
+        "early-return guard @L748",
         "name~aggregation (_stitched_seed_ids)"
       ],
       "reachable_in_pipelines": [
@@ -145,7 +145,7 @@
       ],
       "evidence": [
         "name~aggregation (assemble_world)",
-        "threshold compare @L517"
+        "threshold compare @L526"
       ],
       "reachable_in_pipelines": [
         "assemble_world"
@@ -158,7 +158,7 @@
         "GATE"
       ],
       "evidence": [
-        "config toggle cfg.get @L587"
+        "config toggle cfg.get @L596"
       ],
       "reachable_in_pipelines": [],
       "on_live_path": false
@@ -183,9 +183,9 @@
         "THRESHOLD"
       ],
       "evidence": [
-        "config toggle caps.get @L831",
-        "config toggle caps.get @L834",
-        "threshold compare @L881"
+        "config toggle caps.get @L840",
+        "config toggle caps.get @L843",
+        "threshold compare @L890"
       ],
       "reachable_in_pipelines": [
         "serialize_world"

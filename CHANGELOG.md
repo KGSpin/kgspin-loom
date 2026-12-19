@@ -3,6 +3,17 @@
 All notable changes to this project are recorded here. Versions follow
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- `PartitionSpec.column` must be a bare identifier (letters, digits, `_`), refused with `ValueError` when it is not.
+  The column is put into queries as an identifier; one of the two readers that do so checked it, the other did not.
+
+### Added
+
+- A CI workflow runs the tests on every push to `main` and every pull request.
+
 ## 0.1.1 — 2026-12-12
 
 ### Changed

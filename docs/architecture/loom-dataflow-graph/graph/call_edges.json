@@ -8,9 +8,9 @@
     "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
     "determinism": "stdlib ast+json only; sorted output; re-run == identical."
   },
-  "count": 558,
-  "static": 419,
-  "dynamic": 139,
+  "count": 556,
+  "static": 418,
+  "dynamic": 138,
   "edges": [
     {
       "from": "kgspin_loom.build.builder.check_membership",
@@ -253,7 +253,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World._touch_node",
       "to": "kgspin_loom.build.world_graph.node_id",
-      "site": "src/kgspin_loom/build/world_graph.py:315",
+      "site": "src/kgspin_loom/build/world_graph.py:324",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -261,7 +261,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World.add_edge_record",
       "to": "kgspin_loom.build.world_graph.World._touch_node",
-      "site": "src/kgspin_loom/build/world_graph.py:360",
+      "site": "src/kgspin_loom/build/world_graph.py:369",
       "resolution": "static",
       "kind": "call",
       "count": 2
@@ -269,7 +269,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World.add_edge_record",
       "to": "kgspin_loom.build.world_graph._edge_id",
-      "site": "src/kgspin_loom/build/world_graph.py:382",
+      "site": "src/kgspin_loom/build/world_graph.py:391",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -277,7 +277,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World.add_edge_record",
       "to": "kgspin_loom.build.world_graph.corroboration_status_for_class",
-      "site": "src/kgspin_loom/build/world_graph.py:400",
+      "site": "src/kgspin_loom/build/world_graph.py:409",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -285,7 +285,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World.add_edge_record",
       "to": "kgspin_loom.stitch.naive_join.canonical_predicate",
-      "site": "src/kgspin_loom/build/world_graph.py:374",
+      "site": "src/kgspin_loom/build/world_graph.py:383",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -293,7 +293,7 @@
     {
       "from": "kgspin_loom.build.world_graph.World.set_node_metadata",
       "to": "kgspin_loom.build.world_graph.node_id",
-      "site": "src/kgspin_loom/build/world_graph.py:348",
+      "site": "src/kgspin_loom/build/world_graph.py:357",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -301,7 +301,7 @@
     {
       "from": "kgspin_loom.build.world_graph._bfs_bounded",
       "to": "kgspin_loom.build.world_graph._edge_sort_key",
-      "site": "src/kgspin_loom/build/world_graph.py:691",
+      "site": "src/kgspin_loom/build/world_graph.py:700",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -309,7 +309,7 @@
     {
       "from": "kgspin_loom.build.world_graph._pick_type",
       "to": "kgspin_loom.stitch.naive_join.normalize_surface",
-      "site": "src/kgspin_loom/build/world_graph.py:145",
+      "site": "src/kgspin_loom/build/world_graph.py:154",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -317,7 +317,7 @@
     {
       "from": "kgspin_loom.build.world_graph._resolve_focus_seeds",
       "to": "kgspin_loom.build.world_graph.node_id",
-      "site": "src/kgspin_loom/build/world_graph.py:779",
+      "site": "src/kgspin_loom/build/world_graph.py:788",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -325,7 +325,7 @@
     {
       "from": "kgspin_loom.build.world_graph._resolve_focus_seeds",
       "to": "kgspin_loom.stitch.naive_join.normalize_surface",
-      "site": "src/kgspin_loom/build/world_graph.py:775",
+      "site": "src/kgspin_loom/build/world_graph.py:784",
       "resolution": "static",
       "kind": "call",
       "count": 2
@@ -333,7 +333,7 @@
     {
       "from": "kgspin_loom.build.world_graph._stitched_seed_ids",
       "to": "kgspin_loom.stitch.naive_join.key_normalize",
-      "site": "src/kgspin_loom/build/world_graph.py:744",
+      "site": "src/kgspin_loom/build/world_graph.py:753",
       "resolution": "static",
       "kind": "call",
       "count": 2
@@ -341,7 +341,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.build.world_graph.World",
-      "site": "src/kgspin_loom/build/world_graph.py:442",
+      "site": "src/kgspin_loom/build/world_graph.py:451",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -349,7 +349,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.build.world_graph.World.add_edge_record",
-      "site": "src/kgspin_loom/build/world_graph.py:475",
+      "site": "src/kgspin_loom/build/world_graph.py:484",
       "resolution": "dynamic",
       "kind": "call",
       "candidates": [
@@ -361,7 +361,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.build.world_graph.World.set_stitch_spec",
-      "site": "src/kgspin_loom/build/world_graph.py:452",
+      "site": "src/kgspin_loom/build/world_graph.py:461",
       "resolution": "dynamic",
       "kind": "call",
       "candidates": [
@@ -373,7 +373,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.build.world_graph.partition_of",
-      "site": "src/kgspin_loom/build/world_graph.py:478",
+      "site": "src/kgspin_loom/build/world_graph.py:487",
       "resolution": "static",
       "kind": "call",
       "count": 3
@@ -381,7 +381,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.Graph",
-      "site": "src/kgspin_loom/build/world_graph.py:481",
+      "site": "src/kgspin_loom/build/world_graph.py:490",
       "resolution": "static",
       "kind": "construct",
       "count": 3
@@ -389,7 +389,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.JoinGuard.build",
-      "site": "src/kgspin_loom/build/world_graph.py:492",
+      "site": "src/kgspin_loom/build/world_graph.py:501",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -397,7 +397,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.JoinPolicy",
-      "site": "src/kgspin_loom/build/world_graph.py:494",
+      "site": "src/kgspin_loom/build/world_graph.py:503",
       "resolution": "static",
       "kind": "construct",
       "count": 1
@@ -405,7 +405,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.join_statistics",
-      "site": "src/kgspin_loom/build/world_graph.py:527",
+      "site": "src/kgspin_loom/build/world_graph.py:536",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -413,7 +413,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.near_misses",
-      "site": "src/kgspin_loom/build/world_graph.py:521",
+      "site": "src/kgspin_loom/build/world_graph.py:530",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -421,7 +421,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.normalize_surface",
-      "site": "src/kgspin_loom/build/world_graph.py:517",
+      "site": "src/kgspin_loom/build/world_graph.py:526",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -429,7 +429,7 @@
     {
       "from": "kgspin_loom.build.world_graph.assemble_world",
       "to": "kgspin_loom.stitch.naive_join.stitch_two_hop",
-      "site": "src/kgspin_loom/build/world_graph.py:504",
+      "site": "src/kgspin_loom/build/world_graph.py:513",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -437,7 +437,7 @@
     {
       "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
       "to": "kgspin_loom.build.world_graph._resolve_source_paths",
-      "site": "src/kgspin_loom/build/world_graph.py:599",
+      "site": "src/kgspin_loom/build/world_graph.py:608",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -445,7 +445,7 @@
     {
       "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
       "to": "kgspin_loom.build.world_graph.assemble_world",
-      "site": "src/kgspin_loom/build/world_graph.py:611",
+      "site": "src/kgspin_loom/build/world_graph.py:620",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -453,7 +453,7 @@
     {
       "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
       "to": "kgspin_loom.build.world_graph.resolve_format_loader",
-      "site": "src/kgspin_loom/build/world_graph.py:590",
+      "site": "src/kgspin_loom/build/world_graph.py:599",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -461,7 +461,7 @@
     {
       "from": "kgspin_loom.build.world_graph.build_world_from_corpus",
       "to": "kgspin_loom.stitch.naive_join.StitchSpec.from_dict",
-      "site": "src/kgspin_loom/build/world_graph.py:580",
+      "site": "src/kgspin_loom/build/world_graph.py:589",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -469,7 +469,7 @@
     {
       "from": "kgspin_loom.build.world_graph.node_id",
       "to": "kgspin_loom.stitch.naive_join.normalize_surface",
-      "site": "src/kgspin_loom/build/world_graph.py:76",
+      "site": "src/kgspin_loom/build/world_graph.py:77",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -477,7 +477,7 @@
     {
       "from": "kgspin_loom.build.world_graph.resolve_format_loader",
       "to": "<dispatch>.get",
-      "site": "src/kgspin_loom/build/world_graph.py:273",
+      "site": "src/kgspin_loom/build/world_graph.py:282",
       "resolution": "dynamic",
       "kind": "dispatch",
       "note": "runtime dispatch on 'registry'.get()",
@@ -486,7 +486,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.build.world_graph._active_edges",
-      "site": "src/kgspin_loom/build/world_graph.py:837",
+      "site": "src/kgspin_loom/build/world_graph.py:846",
       "resolution": "static",
       "kind": "call",
       "count": 2
@@ -494,7 +494,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.build.world_graph._bfs_bounded",
-      "site": "src/kgspin_loom/build/world_graph.py:868",
+      "site": "src/kgspin_loom/build/world_graph.py:877",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -502,7 +502,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.build.world_graph._degree_order",
-      "site": "src/kgspin_loom/build/world_graph.py:873",
+      "site": "src/kgspin_loom/build/world_graph.py:882",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -510,7 +510,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.build.world_graph._resolve_focus_seeds",
-      "site": "src/kgspin_loom/build/world_graph.py:851",
+      "site": "src/kgspin_loom/build/world_graph.py:860",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -518,7 +518,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.build.world_graph._stitched_seed_ids",
-      "site": "src/kgspin_loom/build/world_graph.py:847",
+      "site": "src/kgspin_loom/build/world_graph.py:856",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -526,7 +526,7 @@
     {
       "from": "kgspin_loom.build.world_graph.serialize_world",
       "to": "kgspin_loom.stitch.naive_join.StitchedPath.as_wire",
-      "site": "src/kgspin_loom/build/world_graph.py:908",
+      "site": "src/kgspin_loom/build/world_graph.py:917",
       "resolution": "dynamic",
       "kind": "call",
       "candidates": [
@@ -538,7 +538,7 @@
     {
       "from": "kgspin_loom.build.world_graph.source_from_edge_list",
       "to": "kgspin_loom.build.world_graph._pick_type",
-      "site": "src/kgspin_loom/build/world_graph.py:179",
+      "site": "src/kgspin_loom/build/world_graph.py:188",
       "resolution": "static",
       "kind": "call",
       "count": 2
@@ -546,7 +546,7 @@
     {
       "from": "kgspin_loom.build.world_graph.source_from_edge_list",
       "to": "kgspin_loom.build.world_graph.partition_of",
-      "site": "src/kgspin_loom/build/world_graph.py:188",
+      "site": "src/kgspin_loom/build/world_graph.py:197",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -554,7 +554,7 @@
     {
       "from": "kgspin_loom.build.world_graph.source_from_edge_list",
       "to": "kgspin_loom.stitch.naive_join.normalize_surface",
-      "site": "src/kgspin_loom/build/world_graph.py:169",
+      "site": "src/kgspin_loom/build/world_graph.py:178",
       "resolution": "static",
       "kind": "call",
       "count": 1
@@ -5090,7 +5090,7 @@
     {
       "from": "kgspin_loom.stitch.repository.CountingClient.query",
       "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
-      "site": "src/kgspin_loom/stitch/repository.py:45",
+      "site": "src/kgspin_loom/stitch/repository.py:34",
       "resolution": "dynamic",
       "kind": "call",
       "candidates": [
@@ -5101,23 +5101,9 @@
       "count": 1
     },
     {
-      "from": "kgspin_loom.stitch.repository._require_identifier",
-      "to": "kgspin_loom.snapping.matchers.base.Matcher.match",
-      "site": "src/kgspin_loom/stitch/repository.py:26",
-      "resolution": "dynamic",
-      "kind": "call",
-      "candidates": [
-        "kgspin_loom.snapping.matchers.base.Matcher.match",
-        "kgspin_loom.snapping.matchers.exact.ExactMatcher.match",
-        "kgspin_loom.snapping.matchers.fuzzy.FuzzyMatcher.match"
-      ],
-      "note": "method ambiguous by short name",
-      "count": 1
-    },
-    {
       "from": "kgspin_loom.stitch.repository.graphs_by_domain",
       "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
-      "site": "src/kgspin_loom/stitch/repository.py:58",
+      "site": "src/kgspin_loom/stitch/repository.py:47",
       "resolution": "dynamic",
       "kind": "dispatch",
       "candidates": [
@@ -5130,7 +5116,7 @@
     {
       "from": "kgspin_loom.stitch.repository.graphs_by_domain",
       "to": "kgspin_loom.stitch.naive_join.Graph",
-      "site": "src/kgspin_loom/stitch/repository.py:85",
+      "site": "src/kgspin_loom/stitch/repository.py:74",
       "resolution": "static",
       "kind": "construct",
       "count": 1
@@ -5138,7 +5124,7 @@
     {
       "from": "kgspin_loom.stitch.repository.partition_graphs",
       "to": "kgspin_loom.snapping.io.shadow_writer.ReadOnlyGuardClient.query",
-      "site": "src/kgspin_loom/stitch/repository.py:103",
+      "site": "src/kgspin_loom/stitch/repository.py:92",
       "resolution": "dynamic",
       "kind": "dispatch",
       "candidates": [
@@ -5151,17 +5137,9 @@
     {
       "from": "kgspin_loom.stitch.repository.partition_graphs",
       "to": "kgspin_loom.stitch.naive_join.Graph",
-      "site": "src/kgspin_loom/stitch/repository.py:114",
+      "site": "src/kgspin_loom/stitch/repository.py:103",
       "resolution": "static",
       "kind": "construct",
-      "count": 1
-    },
-    {
-      "from": "kgspin_loom.stitch.repository.partition_graphs",
-      "to": "kgspin_loom.stitch.repository._require_identifier",
-      "site": "src/kgspin_loom/stitch/repository.py:102",
-      "resolution": "static",
-      "kind": "call",
       "count": 1
     },
     {

@@ -12,20 +12,9 @@ O(entities). :class:`CountingClient` wraps any client to PROVE this.
 
 from __future__ import annotations
 
-import re
-
 from kgspin_loom.build.world_graph import PartitionSpec
 from kgspin_loom.relation_direction import carry_direction
 from kgspin_loom.stitch.naive_join import Graph
-
-_IDENTIFIER_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-
-
-def _require_identifier(name: str) -> str:
-    """A bare SurrealQL identifier, or a loud refusal (never interpolate raw)."""
-    if not _IDENTIFIER_RE.match(str(name or "")):
-        raise ValueError(f"not a valid column identifier: {name!r}")
-    return str(name)
 
 
 class CountingClient:
@@ -95,11 +84,11 @@ def partition_graphs(client, *, domain: str, partition: PartitionSpec) -> list[G
     domain nor the deployment's column). One bulk query, grouped in Python by
     the injected partition column — still O(1) queries, not O(partitions).
 
-    The column name is validated as a bare identifier before interpolation (it
-    is a SurrealQL identifier, which cannot be bind-parameterized); the VALUE is
+    The column name is a bare identifier (:class:`PartitionSpec` refuses any
+    other) before interpolation (it cannot be bind-parameterized); the VALUE is
     always bound.
     """
-    column = _require_identifier(partition.column)
+    column = partition.column
     rows = client.query(
         f"SELECT canonical_surface, entity_type, {column} FROM entity WHERE domain = $d;",
         {"d": domain},

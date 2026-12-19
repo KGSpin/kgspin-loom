@@ -23,6 +23,7 @@ import glob
 import hashlib
 import json
 import logging
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -105,11 +106,17 @@ def corroboration_status_for_class(extraction_class: str) -> str:
 # PHYSICAL column carries it is caller-injected data (:class:`PartitionSpec`,
 # the MasterTableSpec pattern), and loom's default is no partition axis at all.
 
+_IDENTIFIER_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
 @dataclass(frozen=True)
 class PartitionSpec:
     """Which physical column carries the partition (source-owner) axis.
 
-    ``column`` is the deployment's own column name — loom ships none.
+    ``column`` is the deployment's own column name — loom ships none. It is
+    put into queries as an identifier (an identifier cannot be bound as a
+    parameter), so it must be a bare one: letters, digits and ``_``, not
+    starting with a digit.
     ``payload_key`` names the field the source
     dict / node metadata carries it under; it defaults to the generic
     ``partition`` and should normally be left alone.
@@ -121,6 +128,8 @@ class PartitionSpec:
     def __post_init__(self) -> None:
         if not str(self.column).strip():
             raise ValueError("PartitionSpec.column must name a physical column")
+        if not _IDENTIFIER_RE.fullmatch(str(self.column)):
+            raise ValueError(f"PartitionSpec.column is not a valid column identifier: {self.column!r}")
 
 
 def partition_of(src: Mapping, default: str = "") -> str:

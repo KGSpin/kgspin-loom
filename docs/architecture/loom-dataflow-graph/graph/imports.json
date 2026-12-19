@@ -425,6 +425,12 @@
       "alias": null
     },
     {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "re",
+      "kind": "import",
+      "alias": null
+    },
+    {
       "from_module": "kgspin_loom.corroboration",
       "to": "__future__.annotations",
       "kind": "from_import",
@@ -3590,12 +3596,6 @@
       "from_module": "kgspin_loom.stitch.repository",
       "to": "kgspin_loom.stitch.naive_join.Graph",
       "kind": "from_import",
-      "alias": null
-    },
-    {
-      "from_module": "kgspin_loom.stitch.repository",
-      "to": "re",
-      "kind": "import",
       "alias": null
     },
     {

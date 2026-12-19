@@ -92,6 +92,13 @@ def test_partition_spec_refuses_an_empty_column():
         PartitionSpec(column="  ")
 
 
+@pytest.mark.parametrize("column", ["owner; DROP TABLE entity", "owner, secret", "1owner", "own er"])
+def test_every_reader_refuses_a_column_that_is_not_a_bare_identifier(column):
+    """The rule sits on PartitionSpec, so no reader can interpolate a raw column (one reader used not to check it)."""
+    with pytest.raises(ValueError, match="not a valid column identifier"):
+        sources_from_surreal(_FakeClient(ent_rows=[]), partition=PartitionSpec(column=column))
+
+
 def test_partition_of_reads_only_the_canonical_key():
     assert partition_of({"partition": "O1"}) == "O1"
     assert partition_of({}, "fallback") == "fallback"
