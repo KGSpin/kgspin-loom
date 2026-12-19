@@ -415,8 +415,9 @@ class World:
             self.edges[eid] = edge
             self.adjacency.setdefault(snid, set()).add(eid)
             self.adjacency.setdefault(onid, set()).add(eid)
+        # a record that names no document came from its source: the source id is the document it names
         ref = {
-            "doc_id": rec.get("doc_id", ""), "doc_path": rec.get("doc_path", ""),
+            "doc_id": rec.get("doc_id") or source_id, "doc_path": rec.get("doc_path", ""),
             "evidence_text": rec.get("evidence_text", ""),
         }
         if ref not in edge["doc_refs"]:

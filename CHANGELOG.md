@@ -9,6 +9,8 @@ All notable changes to this project are recorded here. Versions follow
 
 - `PartitionSpec.column` must be a bare identifier (letters, digits, `_`), refused with `ValueError` when it is not.
   The column is put into queries as an identifier; one of the two readers that do so checked it, the other did not.
+- An edge record that names no `doc_id` takes the id of the source it was added under, so every joined edge names its
+  document. The README quickstart printed `doc_ids: [""]`; it now prints the two source ids.
 
 ### Added
 
