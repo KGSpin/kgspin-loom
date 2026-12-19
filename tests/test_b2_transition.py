@@ -88,6 +88,14 @@ def test_validate_provenance_rejects_hash_mismatch():
     assert ei.value.code == "PROVENANCE_HASH_MISMATCH"
 
 
+def test_validate_provenance_rejects_a_missing_hash():
+    """Fail-closed: a known bundle name with no content hash is not approved on its name alone."""
+    for missing in (None, ""):
+        with pytest.raises(ProvenanceValidationError) as ei:
+            validate_provenance(GOOD_PROV, REGISTRY, claimed_content_hash=missing)
+        assert ei.value.code == "PROVENANCE_HASH_MISSING"
+
+
 def test_validate_provenance_rejects_incomplete_triple():
     prov = Provenance("", "b-good", "pv")
     with pytest.raises(ProvenanceValidationError) as ei:

@@ -132,9 +132,10 @@ def validate_provenance(
     Rejects, in order: an incomplete triple (missing ``code_sha`` /
     ``pipeline_version`` — an unverifiable / synthesized triple), an ``@unhashed``
     or empty ``bundle_version``, a bundle not in the authoritative registry
-    (``PROVENANCE_NOT_FOUND``), and a claimed content-hash that does not match the
-    registry's recorded hash (``PROVENANCE_HASH_MISMATCH``). Returns the matched
-    :class:`BundleRecord` on success.
+    (``PROVENANCE_NOT_FOUND``), no claimed content-hash (``PROVENANCE_HASH_MISSING``:
+    a bundle approved by name alone is not checked at all), and a claimed content-hash
+    that does not match the registry's recorded hash (``PROVENANCE_HASH_MISMATCH``).
+    Returns the matched :class:`BundleRecord` on success.
     """
     bundle = provenance.bundle_version
     # incomplete / unverifiable triple → reject (no spoofing a half-filled triple)
@@ -154,7 +155,12 @@ def validate_provenance(
             "PROVENANCE_NOT_FOUND",
             f"bundle {bundle!r} is not in the authoritative known-bundle registry",
         )
-    if claimed_content_hash is not None and claimed_content_hash != record.content_hash:
+    if not claimed_content_hash:
+        raise ProvenanceValidationError(
+            "PROVENANCE_HASH_MISSING",
+            f"bundle {bundle!r}: no content hash was claimed, so the bundle cannot be checked against the registry",
+        )
+    if claimed_content_hash != record.content_hash:
         raise ProvenanceValidationError(
             "PROVENANCE_HASH_MISMATCH",
             f"bundle {bundle!r} content-hash mismatch "

@@ -11,6 +11,8 @@ All notable changes to this project are recorded here. Versions follow
   The column is put into queries as an identifier; one of the two readers that do so checked it, the other did not.
 - An edge record that names no `doc_id` takes the id of the source it was added under, so every joined edge names its
   document. The README quickstart printed `doc_ids: [""]`; it now prints the two source ids.
+- The provenance gate refuses a bundle for which no content hash is claimed (`PROVENANCE_HASH_MISSING`). It used to
+  approve such a bundle on its name alone, without checking it against the registry.
 
 ### Added
 
