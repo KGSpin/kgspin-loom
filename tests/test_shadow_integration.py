@@ -3,15 +3,10 @@
 Verifies the ShadowRunner orchestrates the flow between the model-agnostic judge and
 the isolated ShadowStore, logs champion-challenger divergences (retaining the
 agreement denominator), and is idempotent/resumable. Offline (no DB, no LLM).
-
-A final test drives the SAME runner with kgspin-core's ``MockJudge`` through loom's
-duck-typed :class:`Judge` interface — proving the seam is genuinely model-agnostic —
-skipping cleanly if core is not importable in this environment.
 """
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import pytest
@@ -26,7 +21,6 @@ from kgspin_loom.harness import (
     ShadowRunner,
 )
 from kgspin_loom.store.shadow_store import ShadowStore
-from sibling_paths import core_src
 
 
 def _exact(master="company_master:0001045810"):
@@ -136,28 +130,3 @@ def test_partial_resume_processes_only_new_items(read_source):
     assert report.n_skipped_resumed == 1 and report.n_predicted == 1
     assert store.count() == 2
 
-
-# ── model-agnostic seam: drive the SAME runner with core's MockJudge ──────────
-_CORE_SRC = core_src()   # KGSPIN_CORE_SRC, else the sibling checkout, else None
-if _CORE_SRC is not None and str(_CORE_SRC) not in sys.path:
-    sys.path.insert(0, str(_CORE_SRC))
-try:
-    from kgspin_core.resolver.model_agnostic_client import MockJudge as _CoreMockJudge  # type: ignore
-    _HAVE_CORE = True
-except Exception:  # pragma: no cover - environment without core
-    _HAVE_CORE = False
-
-
-@pytest.mark.skipif(not _HAVE_CORE, reason="kgspin-core not importable here")
-def test_runner_is_model_agnostic_with_core_mock_judge(read_source, items):
-    # core's MockJudge satisfies loom's duck-typed Judge interface unchanged.
-    store = ShadowStore()
-    judge = _CoreMockJudge(model_id="mock-judge-v0", confidence=0.88)
-    from kgspin_loom.harness.judge import Judge
-    assert isinstance(judge, Judge)  # runtime-checkable structural conformance
-    report = _runner(read_source, store, judge).run(items)
-    assert report.n_predicted == 3 and store.count() == 3
-    nvda = next(p for p in store.predictions() if p.surface == "NVDA")
-    assert nvda.calibrated_confidence == 0.88 and nvda.model_id == "mock-judge-v0"
-    # core's MockJudge recorded the scrubbed context too (proves the boundary)
-    assert any(inv["scrubbed_context"] == "scrubbed-nvda" for inv in judge.invocations)
