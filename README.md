@@ -176,3 +176,6 @@ Copyright 2026 Pireno, LLC. Licensed under the Apache License, Version 2.0; see
 - Questions and contributions: info@kgspin.pro (see `CONTRIBUTING.md` and
   `CODE_OF_CONDUCT.md`)
 - Security reports: security@kgspin.pro (see `SECURITY.md`)
+
+This project is built with AI-assisted development, using an
+[agentic workflow template](https://github.com/apireno/agent-workflow-template).
