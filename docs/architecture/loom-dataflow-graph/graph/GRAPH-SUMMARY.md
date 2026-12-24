@@ -7,9 +7,9 @@ This graph models how a change to loom's **stitch → assemble → `resolve_view
 
 ## Static graph (code-derived, deterministic)
 
-- **643 nodes** — 63 modules, 106 classes, 205 functions, 259 methods, 10 nested.
-- **558 call edges** — 419 static / 139 dynamic-dispatch (the runtime seams).
-- **122 gate nodes** (GATE / THRESHOLD / EARLY_RETURN / AGGREGATION / LLM / SELF_REF).
+- **647 nodes** — 65 modules, 106 classes, 207 functions, 259 methods, 10 nested.
+- **565 call edges** — 427 static / 138 dynamic-dispatch (the runtime seams).
+- **123 gate nodes** (GATE / THRESHOLD / EARLY_RETURN / AGGREGATION / LLM / SELF_REF).
 - **63 config-field read sites** across 44 distinct toggles — the loom analog of core's bundle-field sites (the dials that gate pipeline behaviour: `enable_fuzzy`, `frequency_k`, `bypass_dedupe`, `default_hops`, `max_nodes`, `max_n`/`max_k`, …).
 - **11 of 11 pipeline entries resolved** in the source.
 
@@ -41,7 +41,7 @@ This graph models how a change to loom's **stitch → assemble → `resolve_view
 
 | seam | dyn nodes | dyn edges | dead static | dynamic-only | resolved dyn seams |
 |---|--:|--:|--:|--:|--:|
-| `assemble_world` | 60 | 70 | 8 | 23 | 6 |
+| `assemble_world` | 61 | 70 | 8 | 23 | 6 |
 | `from_graph_view` | 31 | 43 | 16 | 12 | 2 |
 | `resolve_view_union` | 141 | 107 | 8 | 73 | 2 |
 | `snap_corroborate` | 60 | 74 | 30 | 23 | 4 |

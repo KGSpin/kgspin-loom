@@ -76,7 +76,7 @@
           ],
           "fired_nodes": 141,
           "fired_edges": 105,
-          "wall_s": 0.779,
+          "wall_s": 0.614,
           "error": null
         },
         "tech": {
@@ -268,13 +268,13 @@
           ],
           "fired_nodes": 25,
           "fired_edges": 32,
-          "wall_s": 0.001,
+          "wall_s": 0.0,
           "error": null
         }
       }
     },
     "assemble_world": {
-      "dynamically_confirmed_nodes": 60,
+      "dynamically_confirmed_nodes": 61,
       "dynamically_confirmed_edges": 70,
       "dead_static_edges_sample": [
         "kgspin_loom.build.world_graph.assemble_world -> kgspin_loom.stitch.naive_join.Graph",
@@ -343,7 +343,7 @@
             "serialize_world",
             "stitch_two_hop"
           ],
-          "fired_nodes": 60,
+          "fired_nodes": 61,
           "fired_edges": 70,
           "wall_s": 0.009,
           "error": null
@@ -466,7 +466,7 @@
           ],
           "fired_nodes": 60,
           "fired_edges": 72,
-          "wall_s": 0.002,
+          "wall_s": 0.001,
           "error": null
         },
         "tech": {
@@ -495,7 +495,7 @@
           ],
           "fired_nodes": 60,
           "fired_edges": 74,
-          "wall_s": 0.002,
+          "wall_s": 0.001,
           "error": null
         }
       }
@@ -508,7 +508,7 @@
       "DYN_UNOBSERVED": "node statically reachable but never fired in any trace \u2014 the seam fixtures are a SAMPLE; neither confirm nor deny."
     },
     "summary": {
-      "n_static_nodes": 643,
+      "n_static_nodes": 647,
       "static_reachable_union": 211,
       "counts": {
         "DYN_CONFIRMED": 101,

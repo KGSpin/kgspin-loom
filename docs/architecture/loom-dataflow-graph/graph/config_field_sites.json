@@ -150,7 +150,7 @@
     {
       "field": "default_hops",
       "node": "kgspin_loom.build.world_graph.serialize_world",
-      "site": "src/kgspin_loom/build/world_graph.py:843",
+      "site": "src/kgspin_loom/build/world_graph.py:849",
       "via": "get",
       "receiver": "caps"
     },
@@ -262,21 +262,21 @@
     {
       "field": "get",
       "node": "kgspin_loom.build.world_graph.build_world_from_corpus",
-      "site": "src/kgspin_loom/build/world_graph.py:596",
+      "site": "src/kgspin_loom/build/world_graph.py:602",
       "via": "attribute",
       "receiver": "cfg"
     },
     {
       "field": "get",
       "node": "kgspin_loom.build.world_graph.serialize_world",
-      "site": "src/kgspin_loom/build/world_graph.py:840",
+      "site": "src/kgspin_loom/build/world_graph.py:846",
       "via": "attribute",
       "receiver": "caps"
     },
     {
       "field": "get",
       "node": "kgspin_loom.build.world_graph.serialize_world",
-      "site": "src/kgspin_loom/build/world_graph.py:843",
+      "site": "src/kgspin_loom/build/world_graph.py:849",
       "via": "attribute",
       "receiver": "caps"
     },
@@ -360,7 +360,7 @@
     {
       "field": "max_nodes",
       "node": "kgspin_loom.build.world_graph.serialize_world",
-      "site": "src/kgspin_loom/build/world_graph.py:840",
+      "site": "src/kgspin_loom/build/world_graph.py:846",
       "via": "get",
       "receiver": "caps"
     },
@@ -444,7 +444,7 @@
     {
       "field": "sources",
       "node": "kgspin_loom.build.world_graph.build_world_from_corpus",
-      "site": "src/kgspin_loom/build/world_graph.py:596",
+      "site": "src/kgspin_loom/build/world_graph.py:602",
       "via": "get",
       "receiver": "cfg"
     },

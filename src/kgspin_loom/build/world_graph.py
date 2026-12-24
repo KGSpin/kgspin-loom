@@ -30,6 +30,7 @@ from pathlib import Path
 
 from kgspin_interface.graph_store import CorroborationStatus
 
+from kgspin_loom.build.extract_document import source_from_extract_document
 from kgspin_loom.relation_direction import (
     UNDIRECTED,
     canonical_endpoints,
@@ -262,6 +263,7 @@ def source_from_collapsed_triples(data: dict, src: dict) -> dict:
 FORMAT_LOADERS = {
     "edge_list": source_from_edge_list,
     "collapsed_triples": source_from_collapsed_triples,
+    "extract_document": source_from_extract_document,
 }
 # Any corpus format without a registered loader is skipped with a log line
 # (the manifest may legitimately reference formats this path does not load —
@@ -420,6 +422,9 @@ class World:
             "doc_id": rec.get("doc_id") or source_id, "doc_path": rec.get("doc_path", ""),
             "evidence_text": rec.get("evidence_text", ""),
         }
+        # what else the record says about this stating sentence (spans, dates, fields, formations): kept as given
+        if rec.get("assertion"):
+            ref["assertion"] = dict(rec["assertion"])
         if ref not in edge["doc_refs"]:
             edge["doc_refs"].append(ref)
 

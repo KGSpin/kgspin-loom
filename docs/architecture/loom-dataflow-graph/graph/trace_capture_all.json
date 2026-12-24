@@ -323,7 +323,7 @@
         "kgspin_loom.stitch.naive_join.<module>|kgspin_loom.stitch.naive_join.StitchedPath"
       ],
       "fired_edge_count": 105,
-      "wall_seconds": 0.779
+      "wall_seconds": 0.614
     },
     {
       "seam": "from_graph_view",
@@ -547,6 +547,7 @@
         "kgspin_loom.build.entity_resolution.MergeRecord",
         "kgspin_loom.build.entity_resolution.PairwiseMergeAudit",
         "kgspin_loom.build.entity_resolution.__create_fn__",
+        "kgspin_loom.build.extract_document.<module>",
         "kgspin_loom.build.scorer.<module>",
         "kgspin_loom.build.world_graph.<module>",
         "kgspin_loom.build.world_graph.PartitionSpec",
@@ -598,7 +599,7 @@
         "kgspin_loom.stitch.plural.default_plural_irregulars",
         "kgspin_loom.stitch.plural.strip_trailing_plural"
       ],
-      "fired_node_count": 60,
+      "fired_node_count": 61,
       "fired_edges": [
         "kgspin_loom.build.builder.<module>|kgspin_loom.build.builder.BuilderDeps",
         "kgspin_loom.build.entity_resolution.<module>|kgspin_loom.build.entity_resolution.CanonicalizationReport",
@@ -840,7 +841,7 @@
         "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible|kgspin_loom.snapping.type_policy._norm_type"
       ],
       "fired_edge_count": 72,
-      "wall_seconds": 0.002
+      "wall_seconds": 0.001
     },
     {
       "seam": "resolve_view_union",
@@ -1134,7 +1135,7 @@
         "kgspin_loom.stitch.plural.strip_trailing_plural|kgspin_loom.stitch.plural.default_plural_irregulars"
       ],
       "fired_edge_count": 32,
-      "wall_seconds": 0.001
+      "wall_seconds": 0.0
     },
     {
       "seam": "assemble_world",
@@ -1445,7 +1446,7 @@
         "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy.compatible|kgspin_loom.snapping.type_policy._norm_type"
       ],
       "fired_edge_count": 74,
-      "wall_seconds": 0.002
+      "wall_seconds": 0.001
     }
   ]
 }

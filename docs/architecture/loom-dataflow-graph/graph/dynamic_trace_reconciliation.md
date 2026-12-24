@@ -19,7 +19,7 @@ Method: build the static AST skeleton (`ast_build.py`), then run each loom pipel
 
 ## Node-level dynamic confirmation of the static reachability skeleton
 
-Every static node that is reachable from a pipeline entry OR fired in a trace is cross-referenced against the dynamic capture (211 of 643 static nodes are statically reachable from the 11 loom entries).
+Every static node that is reachable from a pipeline entry OR fired in a trace is cross-referenced against the dynamic capture (211 of 647 static nodes are statically reachable from the 11 loom entries).
 
 - **DYN_CONFIRMED: 101** — statically reachable AND fired: the live path is corroborated by a real run.
 - **DYN_CONTRADICTED: 52** — fired but statically unreachable from every entry (a dispatch/instantiation seam the AST could not resolve). Split: {'DISPATCH_SEAM': 49, 'INSTANTIATION_SEAM': 3}.
@@ -52,22 +52,22 @@ Every fired node executed during the seam call. The split tells you the MECHANIS
 
 | seam | scenario | fired nodes | fired edges | probes fired | wall(s) | err | key metrics |
 |---|---|--:|--:|--:|--:|---|---|
-| resolve_view_union | pharma | 141 | 105 | 6 | 0.779 | ok | dedup_count=1, stitched_count=1, corroborated_count=2, max_edge_evidence_count=1 |
+| resolve_view_union | pharma | 141 | 105 | 6 | 0.614 | ok | dedup_count=1, stitched_count=1, corroborated_count=2, max_edge_evidence_count=1 |
 | from_graph_view | pharma | 31 | 43 | 6 | 0.001 | ok | unkeyed_relationships=1, dedup_count=1, orphan_edges_rendered=1 |
 | stitch_two_hop | pharma | 25 | 32 | 3 | 0.001 | ok | stitched_paths=1 |
-| assemble_world | pharma | 60 | 70 | 6 | 0.009 | ok | stitched_paths=1, full_status=full, empty_status=empty |
-| snap_corroborate | pharma | 60 | 72 | 9 | 0.002 | ok | snapped=2, no_snap=1, master_snap_corroborated_nodes=1 |
+| assemble_world | pharma | 61 | 70 | 6 | 0.009 | ok | stitched_paths=1, full_status=full, empty_status=empty |
+| snap_corroborate | pharma | 60 | 72 | 9 | 0.001 | ok | snapped=2, no_snap=1, master_snap_corroborated_nodes=1 |
 | resolve_view_union | tech | 30 | 44 | 6 | 0.001 | ok | dedup_count=1, stitched_count=1, corroborated_count=2, max_edge_evidence_count=2 |
 | from_graph_view | tech | 31 | 43 | 6 | 0.001 | ok | unkeyed_relationships=1, dedup_count=1, orphan_edges_rendered=1 |
-| stitch_two_hop | tech | 25 | 32 | 3 | 0.001 | ok | stitched_paths=1 |
+| stitch_two_hop | tech | 25 | 32 | 3 | 0.0 | ok | stitched_paths=1 |
 | assemble_world | tech | 45 | 64 | 6 | 0.001 | ok | stitched_paths=1, full_status=full, empty_status=empty |
-| snap_corroborate | tech | 60 | 74 | 9 | 0.002 | ok | snapped=2, no_snap=1, master_snap_corroborated_nodes=1 |
+| snap_corroborate | tech | 60 | 74 | 9 | 0.001 | ok | snapped=2, no_snap=1, master_snap_corroborated_nodes=1 |
 
 ## Static ↔ dynamic deltas (per seam, union over scenarios)
 
 | seam | dyn-confirmed nodes | dyn-confirmed edges | dead static edges | dynamic-only edges | resolved dyn seams |
 |---|--:|--:|--:|--:|--:|
-| assemble_world | 60 | 70 | 8 | 23 | 6 |
+| assemble_world | 61 | 70 | 8 | 23 | 6 |
 | from_graph_view | 31 | 43 | 16 | 12 | 2 |
 | resolve_view_union | 141 | 107 | 8 | 73 | 2 |
 | snap_corroborate | 60 | 74 | 30 | 23 | 4 |

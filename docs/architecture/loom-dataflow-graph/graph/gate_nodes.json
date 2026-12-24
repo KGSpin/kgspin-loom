@@ -8,7 +8,7 @@
     "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
     "determinism": "stdlib ast+json only; sorted output; re-run == identical."
   },
-  "count": 122,
+  "count": 123,
   "kinds_legend": [
     "GATE",
     "THRESHOLD",
@@ -87,6 +87,17 @@
       "on_live_path": false
     },
     {
+      "node": "kgspin_loom.build.name_forms.fold_name_forms",
+      "kinds": [
+        "AGGREGATION"
+      ],
+      "evidence": [
+        "name~aggregation (fold_name_forms)"
+      ],
+      "reachable_in_pipelines": [],
+      "on_live_path": false
+    },
+    {
       "node": "kgspin_loom.build.scorer.score_edge",
       "kinds": [
         "THRESHOLD"
@@ -104,7 +115,7 @@
         "EARLY_RETURN"
       ],
       "evidence": [
-        "early-return guard @L359"
+        "early-return guard @L361"
       ],
       "reachable_in_pipelines": [],
       "on_live_path": false
@@ -129,7 +140,7 @@
         "EARLY_RETURN"
       ],
       "evidence": [
-        "early-return guard @L748",
+        "early-return guard @L754",
         "name~aggregation (_stitched_seed_ids)"
       ],
       "reachable_in_pipelines": [
@@ -145,7 +156,7 @@
       ],
       "evidence": [
         "name~aggregation (assemble_world)",
-        "threshold compare @L526"
+        "threshold compare @L532"
       ],
       "reachable_in_pipelines": [
         "assemble_world"
@@ -158,7 +169,7 @@
         "GATE"
       ],
       "evidence": [
-        "config toggle cfg.get @L596"
+        "config toggle cfg.get @L602"
       ],
       "reachable_in_pipelines": [],
       "on_live_path": false
@@ -183,9 +194,9 @@
         "THRESHOLD"
       ],
       "evidence": [
-        "config toggle caps.get @L840",
-        "config toggle caps.get @L843",
-        "threshold compare @L890"
+        "config toggle caps.get @L846",
+        "config toggle caps.get @L849",
+        "threshold compare @L896"
       ],
       "reachable_in_pipelines": [
         "serialize_world"

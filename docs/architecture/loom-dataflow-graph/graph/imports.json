@@ -8,7 +8,7 @@
     "scope": "the loom stitch -> assemble -> resolve_view -> snap/corroborate -> world-graph pipeline",
     "determinism": "stdlib ast+json only; sorted output; re-run == identical."
   },
-  "count": 602,
+  "count": 619,
   "edges": [
     {
       "from_module": "kgspin_loom.build",
@@ -257,6 +257,102 @@
       "alias": null
     },
     {
+      "from_module": "kgspin_loom.build.extract_document",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.extract_document",
+      "to": "collections.abc.Mapping",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.extract_document",
+      "to": "kgspin_loom.relation_direction.carry_direction",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "__future__.annotations",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "collections.abc.Iterable",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.build.entity_resolution.CanonicalizationReport",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.build.entity_resolution.canonicalize_world",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.build.world_graph.World",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.candidates.InMemoryCandidateProvider",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.engine.SnappingEngine",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.models.resolution.MasterCandidate",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.normalize.NormalizationPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.normalize.normalize_for_match",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.normalize.scoped_policy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.type_policy.TypeClass",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.name_forms",
+      "to": "kgspin_loom.snapping.type_policy.TypeCompatibilityPolicy",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
       "from_module": "kgspin_loom.build.scorer",
       "to": "__future__.annotations",
       "kind": "from_import",
@@ -319,6 +415,12 @@
     {
       "from_module": "kgspin_loom.build.world_graph",
       "to": "kgspin_interface.graph_store.CorroborationStatus",
+      "kind": "from_import",
+      "alias": null
+    },
+    {
+      "from_module": "kgspin_loom.build.world_graph",
+      "to": "kgspin_loom.build.extract_document.source_from_extract_document",
       "kind": "from_import",
       "alias": null
     },

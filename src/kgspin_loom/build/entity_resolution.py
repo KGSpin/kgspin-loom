@@ -123,7 +123,8 @@ def canonicalize_world(
             snapped_nodes += 1
             new_id = res.canonical_id
             remap[nid] = new_id
-            lineage[new_id].append(nid)
+            # a node an earlier pass folded stands for every source node it already holds
+            lineage[new_id].extend(node.get("merge_lineage") or [nid])
             master_of[new_id] = (res.canonical_master_type, res.canonical_surface)
         else:
             remap[nid] = nid

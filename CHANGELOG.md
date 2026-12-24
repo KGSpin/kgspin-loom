@@ -13,10 +13,16 @@ All notable changes to this project are recorded here. Versions follow
   document. The README quickstart printed `doc_ids: [""]`; it now prints the two source ids.
 - The provenance gate refuses a bundle for which no content hash is claimed (`PROVENANCE_HASH_MISSING`). It used to
   approve such a bundle on its name alone, without checking it against the registry.
+- A node folded by an earlier pass keeps every source node it already held in `merge_lineage` when a later pass
+  folds it again. The later pass used to record only the folded node's own id.
 
 ### Added
 
 - A CI workflow runs the tests on every push to `main` and every pull request.
+- An `extract_document` source reads the engine's hand-over document directly: entities, relationships and, for each
+  stating sentence, what the record says about it (spans, dates, fields, formations), kept as given.
+- `fold_name_forms` folds nodes of the named types whose names differ only by a trailing entity form, using the
+  caller's normalization policy and no master list. An empty policy, or a type not named, changes nothing.
 
 ## 0.1.1 — 2026-12-12
 

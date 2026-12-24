@@ -231,7 +231,7 @@ def test_flat_policy_shape_is_accepted():
 # --------------------------------------------------------------------------
 
 def test_builtin_formats_are_named_by_file_shape():
-    assert set(FORMAT_LOADERS) == {"edge_list", "collapsed_triples"}
+    assert set(FORMAT_LOADERS) == {"edge_list", "collapsed_triples", "extract_document"}
 
 
 RETIRED_FORMATS = {"naive_join": "edge_list", "clinical_gold_mvp": "collapsed_triples"}
